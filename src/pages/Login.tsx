@@ -570,7 +570,7 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess, onRegisterClick, onBackTo
                   </div>
                   {showResend && (
                     <p className="text-[11px] text-rose-600/85 dark:text-rose-300/80 leading-snug pl-6">
-                      Check your spam folder before resending — emails from <span className="font-mono">noreply@openhrapp.com</span> may land there.
+                      Check your spam folder before resending — emails from <span className="font-mono">director.marketing@eco-globalbd.com</span> may land there.
                     </p>
                   )}
                 </div>

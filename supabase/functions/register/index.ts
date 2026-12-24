@@ -294,7 +294,7 @@ async function sendSuperAdminRegistrationEmail(
     return;
   }
 
-  const FROM_EMAIL = 'OpenHRApp <noreply@openhrapp.com>';
+  const FROM_EMAIL = Deno.env.get('FROM_EMAIL') || 'EcoGlobal Trading BD <director.marketing@eco-globalbd.com>';
 
   // Filter to super admins who have an email in their profile.
   // We use profiles.email directly (backfilled by migration 0013 + handle_new_user trigger)

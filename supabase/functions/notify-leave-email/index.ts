@@ -16,7 +16,7 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-const FROM_EMAIL = 'OpenHRApp <noreply@openhrapp.com>';
+const FROM_EMAIL = Deno.env.get('FROM_EMAIL') || 'EcoGlobal Trading BD <director.marketing@eco-globalbd.com>';
 const APP_URL = Deno.env.get('APP_URL') || 'https://openhrapp.com';
 
 // ── Types ──────────────────────────────────────────────────────────────────────
