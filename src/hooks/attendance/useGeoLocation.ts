@@ -61,10 +61,18 @@ export const useGeoLocation = () => {
   }, []);
 
   const matchOffice = (lat: number, lng: number, fences: OfficeLocation[]): string | null => {
+    const toRad = (deg: number) => (deg * Math.PI) / 180;
+    const R = 6371000; // Earth radius in meters
     for (const office of fences) {
-      const latDiff = Math.abs(office.lat - lat);
-      const lngDiff = Math.abs(office.lng - lng);
-      if (latDiff < 0.005 && lngDiff < 0.005) {
+      const radiusMeters = typeof office.radius === 'number' && office.radius > 0 ? office.radius : 200;
+      const dLat = toRad(lat - office.lat);
+      const dLng = toRad(lng - office.lng);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(office.lat)) * Math.cos(toRad(lat)) *
+        Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      const dist = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      if (dist <= radiusMeters) {
         return office.name;
       }
     }
@@ -177,9 +185,18 @@ export const useGeoLocation = () => {
 
   const clearWatch = useCallback(async () => {
     if (watchIdRef.current !== null) {
-      navigator.geolocation.clearWatch(watchIdRef.current);
+      navigator.geolocation?.clearWatch(watchIdRef.current);
       watchIdRef.current = null;
     }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (watchIdRef.current !== null) {
+        navigator.geolocation?.clearWatch(watchIdRef.current);
+        watchIdRef.current = null;
+      }
+    };
   }, []);
 
   return { location, isLocating, error, detectLocation, watchLocation, clearWatch };
