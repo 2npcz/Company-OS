@@ -551,6 +551,11 @@ const AppContent: React.FC = () => {
       return <SuperAdmin user={user} onNavigate={handleNavigate} />;
     }
 
+    const role = user.role;
+    const isAdminOrHR = role === 'ADMIN' || role === 'HR';
+    const isLeadership = isAdminOrHR || role === 'MANAGER' || role === 'TEAM_LEAD' || role === 'MANAGEMENT';
+    const canViewReports = isAdminOrHR || role === 'MANAGEMENT';
+
     switch (currentPath) {
       case 'tasks':
       case 'projects':
@@ -564,14 +569,16 @@ const AppContent: React.FC = () => {
         );
       case 'calendar': return <CompanyCalendar user={user} onNavigate={handleNavigate} />;
       case 'dashboard': return <Dashboard user={user} onNavigate={handleNavigate} />;
-      case 'super-admin': return <SuperAdmin user={user} onNavigate={handleNavigate} />;
+      case 'super-admin':
+        return isSuperAdmin ? <SuperAdmin user={user} onNavigate={handleNavigate} /> : <Dashboard user={user} onNavigate={handleNavigate} />;
       case 'upgrade':
-        if (user.role === 'ADMIN' || user.role === 'HR') {
+        if (isAdminOrHR) {
           return <Upgrade onBack={() => handleNavigate('dashboard')} />;
         }
         return <Dashboard user={user} onNavigate={handleNavigate} />;
       case 'profile': return <Settings user={user} onBack={() => handleNavigate('dashboard')} />;
-      case 'employees': return <EmployeeDirectory user={user} selectedEmployeeId={navParams?.selectedEmployeeId} />;
+      case 'employees':
+        return isLeadership ? <EmployeeDirectory user={user} selectedEmployeeId={navParams?.selectedEmployeeId} /> : <Dashboard user={user} onNavigate={handleNavigate} />;
       case 'attendance':
         return (
           <ErrorBoundary>
@@ -583,15 +590,20 @@ const AppContent: React.FC = () => {
           </ErrorBoundary>
         );
       case 'attendance-logs': return <AttendanceLogs user={user} viewMode="MY" filterEmployeeId={navParams?.filterEmployeeId} onNavigate={handleNavigate} />;
-      case 'attendance-audit': return <AttendanceLogs user={user} viewMode="AUDIT" initialTab={navParams?.initialTab || 'RECORDS'} onNavigate={handleNavigate} />;
-      case 'attendance-devices': return <AttendanceLogs user={user} viewMode="AUDIT" initialTab="HARDWARE" onNavigate={handleNavigate} />;
+      case 'attendance-audit':
+        return isLeadership ? <AttendanceLogs user={user} viewMode="AUDIT" initialTab={navParams?.initialTab || 'RECORDS'} onNavigate={handleNavigate} /> : <Dashboard user={user} onNavigate={handleNavigate} />;
+      case 'attendance-devices':
+        return isAdminOrHR ? <AttendanceLogs user={user} viewMode="AUDIT" initialTab="HARDWARE" onNavigate={handleNavigate} /> : <Dashboard user={user} onNavigate={handleNavigate} />;
       case 'leave': return <Leave user={user} autoOpen={navParams?.autoOpen} openLeaveId={navParams?.openLeaveId} />;
       case 'announcements': return <Announcements user={user} />;
-      case 'admin-notifications': return <AdminNotifications user={user} />;
+      case 'admin-notifications':
+        return isAdminOrHR ? <AdminNotifications user={user} /> : <Dashboard user={user} onNavigate={handleNavigate} />;
       case 'performance-review': return <PerformanceReview user={user} />;
       case 'settings': return <Settings user={user} />;
-      case 'reports': return <Reports user={user} />;
-      case 'organization': return <Organization initialTab={navParams?.tab} />;
+      case 'reports':
+        return canViewReports ? <Reports user={user} /> : <Dashboard user={user} onNavigate={handleNavigate} />;
+      case 'organization':
+        return isAdminOrHR ? <Organization initialTab={navParams?.tab} /> : <Dashboard user={user} onNavigate={handleNavigate} />;
       default: return <Dashboard user={user} onNavigate={handleNavigate} />;
     }
   };
