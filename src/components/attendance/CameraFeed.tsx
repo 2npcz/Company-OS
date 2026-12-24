@@ -73,10 +73,12 @@ export const CameraFeed: React.FC<Props> = ({
 
       {/* Static Overlays */}
       <div className="absolute inset-0 pointer-events-none flex flex-col items-center pt-6">
-         <div className="px-4 py-1.5 bg-emerald-500 rounded-full text-[8px] font-semibold text-white uppercase tracking-widest shadow-xl flex items-center gap-1.5 ring-2 ring-emerald-500/20 animate-pulse">
+        {(hasLiveStream || hasFallbackPhoto) && (
+          <div className="px-4 py-1.5 bg-emerald-500 rounded-full text-[8px] font-semibold text-white uppercase tracking-widest shadow-xl flex items-center gap-1.5 ring-2 ring-emerald-500/20 animate-pulse">
             <div className="w-1 h-1 rounded-full bg-white"></div>Face Ready
-         </div>
-         {children}
+          </div>
+        )}
+        {children}
       </div>
 
       {/* Mobile Controls */}
