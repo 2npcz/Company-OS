@@ -222,7 +222,7 @@ export const WorkKanbanBoard: React.FC<Props> = ({
       </div>
 
       {/* Kanban Columns */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 overflow-x-auto pb-4">
+      <div className="flex flex-col md:flex-row md:overflow-x-auto gap-4 pb-4">
         {COLUMNS.map(col => {
           const colTasks = filteredTasks.filter(t => t.status === col.status);
           const nextTarget = NEXT_STATUS[col.status];
@@ -230,12 +230,12 @@ export const WorkKanbanBoard: React.FC<Props> = ({
           return (
             <div
               key={col.status}
-              className={`bg-slate-50/80 dark:bg-slate-900/50 rounded-2xl p-3 border-t-4 ${col.color} border-slate-200 dark:border-slate-800/80 flex flex-col min-h-[500px] shadow-sm backdrop-blur-sm`}
+              className={`bg-slate-50/80 dark:bg-slate-900/50 rounded-2xl p-3 border-t-4 ${col.color} border-slate-200 dark:border-slate-800/80 flex flex-col min-h-[420px] md:min-w-[260px] md:w-[272px] shrink-0 shadow-sm backdrop-blur-sm`}
             >
               {/* Column Header */}
               <div className="flex items-center justify-between pb-3 px-1">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wide">
+                  <h3 className="text-xs font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">
                     {col.title}
                   </h3>
                   <span
@@ -291,7 +291,7 @@ export const WorkKanbanBoard: React.FC<Props> = ({
                       </div>
 
                       {/* Title */}
-                      <h4 className="text-sm font-semibold text-slate-800 leading-snug group-hover:text-indigo-600 transition-colors line-clamp-2">
+                      <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-100 leading-snug group-hover:text-indigo-600 dark:group-hover:text-cyan-400 transition-colors line-clamp-2">
                         {task.title}
                       </h4>
 
@@ -338,7 +338,7 @@ export const WorkKanbanBoard: React.FC<Props> = ({
                               )}
                             </div>
                           )}
-                          <span className="text-[11px] font-medium text-slate-700 truncate max-w-[70px]">
+                          <span className="text-[11px] font-medium text-slate-700 dark:text-slate-300 truncate max-w-[70px]">
                             {task.assigneeName ? task.assigneeName.split(' ')[0] : 'Open'}
                           </span>
                         </div>
@@ -384,7 +384,7 @@ export const WorkKanbanBoard: React.FC<Props> = ({
                 })}
 
                 {colTasks.length === 0 && (
-                  <div className="h-28 border border-dashed border-slate-200 rounded-xl flex items-center justify-center text-slate-400 text-xs">
+                  <div className="h-28 border border-dashed border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-center text-slate-400 text-xs">
                     No tasks
                   </div>
                 )}
