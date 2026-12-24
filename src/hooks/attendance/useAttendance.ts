@@ -1,8 +1,14 @@
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { hrService } from '../../services/hrService';
 import { Attendance, AppConfig, Shift } from '../../types';
 import { useToast } from '../../context/ToastContext';
+
+const formatLocalYMD = (d: Date): string =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+const formatHHMM = (d: Date): string =>
+  d.toLocaleTimeString('en-GB', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
 
 export const useAttendance = (user: any, onFinish?: () => void) => {
   const { showToast } = useToast();
@@ -12,11 +18,16 @@ export const useAttendance = (user: any, onFinish?: () => void) => {
   const [employeeShift, setEmployeeShift] = useState<Shift | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+  const isSubmittingRef = useRef(false);
+  const finishTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Clock Timer
+  // Clock Timer + finish timer cleanup
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      if (finishTimerRef.current) clearTimeout(finishTimerRef.current);
+    };
   }, []);
 
   const refreshData = useCallback(async () => {
@@ -31,7 +42,11 @@ export const useAttendance = (user: any, onFinish?: () => void) => {
       // Fire-and-forget — failures are reclassified + rescheduled inside.
       hrService.drainCheckInQueue?.().catch(() => { /* handled inside */ });
 
-      const today = new Date().toISOString().split('T')[0];
+      const now = new Date();
+      const today = formatLocalYMD(now);
+      const yest = new Date(now);
+      yest.setDate(yest.getDate() - 1);
+      const yesterday = formatLocalYMD(yest);
       const [reconciled, config, shift] = await Promise.all([
         hrService.getActiveAttendanceWithReconciliation(user.id),
         hrService.getConfig(),
@@ -39,8 +54,16 @@ export const useAttendance = (user: any, onFinish?: () => void) => {
       ]);
 
       const { active, closedPast } = reconciled;
+      const isNightShiftOpen =
+        !!active &&
+        !active.checkOut &&
+        active.date === yesterday &&
+        !!shift &&
+        !!shift.startTime &&
+        !!shift.endTime &&
+        shift.endTime < shift.startTime;
 
-      if (active && active.date !== today) {
+      if (active && active.date !== today && !isNightShiftOpen) {
         setActiveRecord(undefined);
       } else {
         setActiveRecord(active);
@@ -77,10 +100,14 @@ export const useAttendance = (user: any, onFinish?: () => void) => {
     location: { lat: number; lng: number; address: string },
     selfieData: string
   ) => {
+    // Synchronous mutex prevents double-click / rapid-tap duplicate punches
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
     setStatus('loading');
     try {
-      const punchTime = new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit' });
-      const today = new Date().toISOString().split('T')[0];
+      const now = new Date();
+      const punchTime = formatHHMM(now);
+      const today = formatLocalYMD(now);
 
       if (activeRecord && !activeRecord.checkOut) {
         // Clock Out
@@ -124,7 +151,8 @@ export const useAttendance = (user: any, onFinish?: () => void) => {
       await refreshData();
       
       // Auto-close after success
-      setTimeout(() => {
+      if (finishTimerRef.current) clearTimeout(finishTimerRef.current);
+      finishTimerRef.current = setTimeout(() => {
         if (onFinish) onFinish();
       }, 1500);
 
@@ -132,6 +160,8 @@ export const useAttendance = (user: any, onFinish?: () => void) => {
       console.error(err);
       setStatus('idle');
       showToast("Failed to submit attendance. Please try again.", "error");
+    } finally {
+      isSubmittingRef.current = false;
     }
   };
 
