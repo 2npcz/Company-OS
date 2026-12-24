@@ -73,6 +73,10 @@ export const leaveService = {
   async saveLeaveRequest(data: Partial<LeaveRequest>) {
     if (!isSupabaseConfigured()) return;
 
+    if (data.startDate && data.endDate && data.endDate < data.startDate) {
+      throw new Error('Leave end date cannot be before start date.');
+    }
+
     // Fetch employee's department + line_manager_id for workflow routing
     let department = 'Unassigned';
     let lineManagerId: string | null = null;
@@ -132,7 +136,8 @@ export const leaveService = {
   async updateLeaveStatus(id: string, status: string, remarks: string, role: string) {
     if (!isSupabaseConfigured()) return;
     const update: any = { status };
-    if (role === 'MANAGER') {
+    const isManagerTier = role === 'MANAGER' || role === 'TEAM_LEAD' || role === 'MANAGEMENT';
+    if (isManagerTier) {
       update.manager_remarks = remarks;
       if (status === 'APPROVED') update.status = 'PENDING_HR';
     } else if (role === 'ADMIN' || role === 'HR') {
@@ -156,7 +161,7 @@ export const leaveService = {
 
     // Determine email notification action
     let emailAction: string | null = null;
-    if (role === 'MANAGER') {
+    if (isManagerTier) {
       emailAction = status === 'APPROVED' ? 'MANAGER_APPROVED' : 'MANAGER_REJECTED';
     } else if (role === 'ADMIN' || role === 'HR') {
       emailAction = status === 'APPROVED' ? 'HR_APPROVED' : 'HR_REJECTED';
@@ -183,6 +188,10 @@ export const leaveService = {
     remarks: string;
   }) {
     if (!isSupabaseConfigured()) return;
+
+    if (data.startDate && data.endDate && data.endDate < data.startDate) {
+      throw new Error('Leave end date cannot be before start date.');
+    }
 
     let lineManagerId: string | null = null;
     try {
@@ -211,7 +220,7 @@ export const leaveService = {
     };
 
     const { error } = await supabase.from('leaves').insert(payload);
-    if (error) throw new Error('Failed to create leave record');
+    if (error) throw new Error(`Failed to create leave record: ${error.message}`);
     leaveService.clearCache();
     apiClient.notify();
   },
@@ -270,11 +279,17 @@ export const leaveService = {
     }
     if (!isSupabaseConfigured()) return balance;
     try {
-      const { data, error } = await supabase
+      const orgId = apiClient.getOrganizationId();
+      const year = new Date().getFullYear();
+      let query = supabase
         .from('leaves')
         .select('type, total_days')
         .eq('employee_id', employeeId.trim())
-        .eq('status', 'APPROVED');
+        .eq('status', 'APPROVED')
+        .gte('start_date', `${year}-01-01`)
+        .lte('start_date', `${year}-12-31`);
+      if (orgId) query = query.eq('organization_id', orgId);
+      const { data, error } = await query;
       if (error) throw error;
       (data ?? []).forEach(r => {
         const type = r.type as string;
