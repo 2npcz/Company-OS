@@ -78,14 +78,31 @@ const writeEnvelope = (storageKey: string, env: CheckInSyncQueueEnvelope): void 
 };
 
 // ─── housekeeping ──────────────────────────────────────────────────────
-/** Drop DEAD_LETTER entries past the TTL. Mutates in place. */
+const STALE_IN_FLIGHT_MS = 5 * 60 * 1000;
+
+/** Drop DEAD_LETTER entries past the TTL and recover stale IN_FLIGHT entries. */
 const evictExpiredDeadLetters = (
   entries: CheckInSyncEntry[],
   now: number,
   ttlMs: number,
 ): CheckInSyncEntry[] => {
   const cutoff = now - ttlMs;
-  return entries.filter(e => !(e.status === 'DEAD_LETTER' && e.queuedAt < cutoff));
+  return entries
+    .filter(e => !(e.status === 'DEAD_LETTER' && e.queuedAt < cutoff))
+    .map(e => {
+      if (
+        e.status === 'IN_FLIGHT' &&
+        e.lastAttemptAt !== null &&
+        now - e.lastAttemptAt > STALE_IN_FLIGHT_MS
+      ) {
+        return {
+          ...e,
+          status: (e.attempts >= e.maxAttempts ? 'DEAD_LETTER' : 'PENDING') as CheckInSyncStatus,
+          nextEligibleAt: now,
+        };
+      }
+      return e;
+    });
 };
 
 const nextBackoffMs = (attempts: number, backoff: readonly number[]): number => {
@@ -252,18 +269,23 @@ export const createCheckInSyncQueue = (
 export const checkInSyncQueue: CheckInSyncQueue = createCheckInSyncQueue();
 
 /**
- * Classifier that turns a PocketBase / fetch error into a `SyncError`.
+ * Classifier that turns a Supabase / PostgREST / fetch error into a `SyncError`.
  * Mirrors the retry predicate in `api.client.ts#withRetry` so both
  * paths agree on what's transient.
  */
 export const classifySyncError = (err: any): SyncError => {
-  // PocketBase auto-cancellation — not really a failure.
   if (err?.isAbort) {
     return { status: null, code: 'ABORT', message: 'request aborted', retryable: false };
   }
+  const pgCode: string | null = typeof err?.code === 'string' ? err.code : null;
   const status: number | null = err?.status ?? err?.response?.status ?? null;
   const message: string =
     err?.response?.message || err?.data?.message || err?.message || 'Unknown error';
+
+  // Postgres / PostgREST deterministic errors (RLS, constraints, bad schema/input) → never retry.
+  if (pgCode && (pgCode.startsWith('PGRST') || /^(22|23|42)/.test(pgCode))) {
+    return { status: status ?? 400, code: pgCode, message, retryable: false };
+  }
 
   // Network-level failure → no status. Retryable.
   if (status === null || status === 0) {
