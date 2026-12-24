@@ -74,7 +74,7 @@ interface EmployeeDirectoryProps {
 const EmployeeDirectory: React.FC<EmployeeDirectoryProps> = ({ user, selectedEmployeeId }) => {
   const { showToast } = useToast();
   const isAdmin = user?.role === 'ADMIN' || user?.role === 'HR';
-  const isManager = user?.role === 'MANAGER' || user?.role === 'TEAM_LEAD';
+  const isManager = user?.role === 'MANAGER' || user?.role === 'TEAM_LEAD' || user?.role === 'MANAGEMENT';
 
   // Subscription check
   const { canPerformAction } = useSubscription();

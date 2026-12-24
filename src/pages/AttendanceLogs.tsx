@@ -37,7 +37,7 @@ const LogSkeleton = () => (
 const AttendanceLogs: React.FC<AttendanceLogsProps> = ({ user, viewMode = 'MY', filterEmployeeId, initialTab = 'RECORDS', onNavigate }) => {
   const { showToast } = useToast();
   const isAdmin = user.role === 'ADMIN' || user.role === 'HR';
-  const isManager = user.role === 'MANAGER';
+  const isManager = user.role === 'MANAGER' || user.role === 'TEAM_LEAD' || user.role === 'MANAGEMENT';
   const isAuditMode = viewMode === 'AUDIT' && (isAdmin || isManager);
   
   const [auditTab, setAuditTab] = useState<'RECORDS' | 'HARDWARE'>(initialTab);
