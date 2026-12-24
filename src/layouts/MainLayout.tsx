@@ -33,6 +33,9 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, currentPath, onNaviga
   };
 
   const handleLogout = async () => {
+    try {
+      navigator.serviceWorker?.controller?.postMessage({ type: 'CLEAR_AUTH_CACHE' });
+    } catch { /* ignore */ }
     await logout();
     onNavigate('dashboard'); // Reset path on logout
   };

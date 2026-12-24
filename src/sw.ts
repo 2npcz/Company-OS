@@ -12,6 +12,14 @@ self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
   }
+  if (event.data && event.data.type === 'CLEAR_AUTH_CACHE') {
+    event.waitUntil(
+      Promise.all([
+        caches.delete('supabase-rest-v1'),
+        caches.delete('navigation'),
+      ]),
+    );
+  }
 });
 
 clientsClaim();
@@ -130,6 +138,8 @@ registerRoute(
         /^\/sitemap\.xml$/,
         /^\/feed\.xml$/,
         /^\/robots\.txt$/,
+        /^\/llms\.txt$/,
+        /^\/llms-full\.txt$/,
         /^\/manifest\.json$/,
         /^\/downloads\//,
         /^\/\.well-known\//,
