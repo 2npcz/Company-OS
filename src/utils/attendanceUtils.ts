@@ -65,16 +65,34 @@ export const calculatePunctuality = (
 };
 
 /**
- * Calculates effective duration in hours between two time strings
+ * Formats a Date as local YYYY-MM-DD (avoids UTC offset drift in timezones like UTC+6).
+ */
+const formatLocalYMD = (d: Date): string => {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+};
+
+const parseLocalYMD = (ymd: string): Date => {
+  const clean = ymd.split('T')[0].split(' ')[0];
+  const [y, m, d] = clean.split('-').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1);
+};
+
+/**
+ * Calculates effective duration in hours between two HH:mm time strings.
+ * Handles overnight night shifts (e.g., 22:00 → 06:00 = 8.0 hours).
  */
 export const calculateDuration = (start: string, end: string): string => {
   if (!start || !end || start === '-' || end === '-') return '0.0';
   
   const [sH, sM] = start.split(':').map(Number);
   const [eH, eM] = end.split(':').map(Number);
+  if ([sH, sM, eH, eM].some(n => Number.isNaN(n))) return '0.0';
   
-  const diffMins = (eH * 60 + eM) - (sH * 60 + sM);
-  if (diffMins < 0) return '0.0'; // Error case
+  let diffMins = (eH * 60 + eM) - (sH * 60 + sM);
+  if (diffMins < 0) diffMins += 24 * 60;
   
   return (diffMins / 60).toFixed(1);
 };
@@ -89,7 +107,7 @@ export const getDateRangeFromPreset = (
   preset: string,
   today: Date = new Date()
 ): { startDate: string; endDate: string } => {
-  const toISO = (d: Date) => d.toISOString().split('T')[0];
+  const toISO = formatLocalYMD;
   const y = today.getFullYear();
   const m = today.getMonth(); // 0-indexed
   const d = today.getDate();
@@ -183,11 +201,11 @@ export const getWorkingDaysInPeriod = (
 
   const holidaySet = new Set(holidays.map(h => h.date));
   let count = 0;
-  const start = new Date(startDate);
-  const end = new Date(endDate);
+  const start = parseLocalYMD(startDate);
+  const end = parseLocalYMD(endDate);
 
   for (let dt = new Date(start); dt <= end; dt.setDate(dt.getDate() + 1)) {
-    const dateStr = dt.toISOString().split('T')[0];
+    const dateStr = formatLocalYMD(dt);
     const dayName = dt.toLocaleDateString('en-US', { weekday: 'long' });
 
     if (holidaySet.has(dateStr)) continue;
@@ -281,16 +299,16 @@ export const calculateEmployeeSummaries = (params: {
     if (employeeFilter !== 'All Employees' && emp.id !== employeeFilter) continue;
 
     const lStart = new Date(Math.max(
-      new Date(lv.startDate.split(' ')[0]).getTime(),
-      new Date(startDate).getTime()
+      parseLocalYMD(lv.startDate).getTime(),
+      parseLocalYMD(startDate).getTime()
     ));
     const lEnd = new Date(Math.min(
-      new Date(lv.endDate.split(' ')[0]).getTime(),
-      new Date(endDate).getTime()
+      parseLocalYMD(lv.endDate).getTime(),
+      parseLocalYMD(endDate).getTime()
     ));
 
     for (let dt = new Date(lStart); dt <= lEnd; dt.setDate(dt.getDate() + 1)) {
-      const dateStr = dt.toISOString().split('T')[0];
+      const dateStr = formatLocalYMD(dt);
       const dayName = dt.toLocaleDateString('en-US', { weekday: 'long' });
       if (holidaySet.has(dateStr)) continue;
 
@@ -330,10 +348,10 @@ export const calculateEmployeeSummaries = (params: {
     let totalWorkingDays = 0;
     let gapAbsentDays = 0;
 
-    const start = new Date(startDate);
-    const end = new Date(endDate);
+    const start = parseLocalYMD(startDate);
+    const end = parseLocalYMD(endDate);
     for (let dt = new Date(start); dt <= end; dt.setDate(dt.getDate() + 1)) {
-      const dateStr = dt.toISOString().split('T')[0];
+      const dateStr = formatLocalYMD(dt);
       const dayName = dt.toLocaleDateString('en-US', { weekday: 'long' });
 
       if (holidaySet.has(dateStr)) continue;
