@@ -105,6 +105,12 @@ const AdminNotifications: React.FC<Props> = (_props) => {
     }
   };
 
+  const employeeNameMap = React.useMemo(() => {
+    const map = new Map<string, string>();
+    for (const emp of employees) map.set(emp.id, emp.name);
+    return map;
+  }, [employees]);
+
   const filtered = notifications.filter(n => {
     const matchesSearch = !search ||
       n.title.toLowerCase().includes(search.toLowerCase()) ||
@@ -116,28 +122,28 @@ const AdminNotifications: React.FC<Props> = (_props) => {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="p-3 bg-primary/10 rounded-2xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="p-3 bg-primary/10 rounded-2xl shrink-0">
             <Bell size={24} className="text-primary" />
           </div>
-          <div>
-            <div className="flex items-center gap-2"><h1 className="text-2xl font-bold text-slate-900">Notifications</h1><HelpButton helpPointId="notifications.admin" size={16} /></div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2"><h1 className="text-xl sm:text-2xl font-bold text-slate-900 truncate">Notifications</h1><HelpButton helpPointId="notifications.admin" size={16} /></div>
             <p className="text-xs text-slate-400 font-medium">Send and manage notifications for your organization</p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={handleDeleteAll}
             disabled={isDeletingAll || notifications.length === 0}
-            className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-red-700 bg-red-50 rounded-xl hover:bg-red-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-red-700 bg-red-50 rounded-xl hover:bg-red-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex-1 sm:flex-none whitespace-nowrap"
           >
             {isDeletingAll ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
             Delete All
           </button>
           <button
             onClick={() => setShowSendModal(true)}
-            className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-primary rounded-xl hover:opacity-90 transition-colors shadow-sm"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-primary rounded-xl hover:opacity-90 transition-colors shadow-sm flex-1 sm:flex-none whitespace-nowrap"
           >
             <Send size={16} /> Send Notification
           </button>
@@ -146,7 +152,7 @@ const AdminNotifications: React.FC<Props> = (_props) => {
 
       {/* Search & Filter */}
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
-        <div className="flex gap-3">
+        <div className="flex flex-col sm:flex-row gap-3">
           <div className="flex-1 relative">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
@@ -202,8 +208,8 @@ const AdminNotifications: React.FC<Props> = (_props) => {
                       )}
                       <p className="font-medium text-sm text-slate-900 truncate">{notif.title}</p>
                     </div>
-                    <p className="text-[10px] text-slate-400 mt-0.5">
-                      To: {notif.userId?.slice(0, 8)}... | {notif.created ? new Date(notif.created).toLocaleDateString() : '—'}
+                    <p className="text-[10px] text-slate-400 mt-0.5 truncate">
+                      To: {employeeNameMap.get(notif.userId) || (notif.userId ? `${notif.userId.slice(0, 8)}...` : '—')} | {notif.created ? new Date(notif.created).toLocaleDateString() : '—'}
                       {notif.isRead && ' | Read'}
                     </p>
                   </div>
