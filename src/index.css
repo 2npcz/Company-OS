@@ -247,40 +247,40 @@ html.dark body {
 }
 
 /* Level 1: Primary Elevated Surface (Cards, Modals, Panels, Sidebar, Header) */
-.dark .bg-white { 
+.dark .bg-white:not([class*="dark:bg-"]) { 
   background-color: #0f172a !important; 
 }
 
 /* Level 2: Inset Wells, Search Inputs, Recessed Tracks */
-.dark .bg-slate-50,
-.dark .bg-gray-50,
-.dark [class*="bg-slate-50\/"],
-.dark [class*="bg-gray-50\/"] { 
+.dark .bg-slate-50:not([class*="dark:bg-"]),
+.dark .bg-gray-50:not([class*="dark:bg-"]),
+.dark [class*="bg-slate-50/"]:not([class*="dark:bg-"]),
+.dark [class*="bg-gray-50/"]:not([class*="dark:bg-"]) { 
   background-color: #0a101d !important; 
 }
 
 /* Level 3: Interactive Wells, Neutral Buttons, Tag Pills, Skeletons */
-.dark .bg-slate-100,
-.dark .bg-gray-100,
-.dark [class*="bg-slate-100\/"],
-.dark [class*="bg-gray-100\/"] { 
+.dark .bg-slate-100:not([class*="dark:bg-"]),
+.dark .bg-gray-100:not([class*="dark:bg-"]),
+.dark [class*="bg-slate-100/"]:not([class*="dark:bg-"]),
+.dark [class*="bg-gray-100/"]:not([class*="dark:bg-"]) { 
   background-color: #141f33 !important; 
 }
 
 /* Level 4: Active Segment Toggles, Elevated Tags */
-.dark .bg-slate-200,
-.dark .bg-gray-200,
-.dark [class*="bg-slate-200\/"] { 
+.dark .bg-slate-200:not([class*="dark:bg-"]),
+.dark .bg-gray-200:not([class*="dark:bg-"]),
+.dark [class*="bg-slate-200/"]:not([class*="dark:bg-"]) { 
   background-color: #1c2b44 !important; 
 }
 
 /* Tab Switcher & Active Segment Controls (Elevated above recessed tracks) */
-.dark button.bg-white,
-.dark [role="tab"].bg-white,
-.dark .bg-slate-100 button.bg-white,
-.dark .bg-slate-50 button.bg-white,
-.dark [class*="bg-slate-100"] button.bg-white,
-.dark [class*="bg-slate-50"] button.bg-white {
+.dark button.bg-white:not([class*="dark:bg-"]),
+.dark [role="tab"].bg-white:not([class*="dark:bg-"]),
+.dark .bg-slate-100 button.bg-white:not([class*="dark:bg-"]),
+.dark .bg-slate-50 button.bg-white:not([class*="dark:bg-"]),
+.dark [class*="bg-slate-100"] button.bg-white:not([class*="dark:bg-"]),
+.dark [class*="bg-slate-50"] button.bg-white:not([class*="dark:bg-"]) {
   background-color: #1e2c47 !important;
   color: #38bdf8 !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
@@ -310,48 +310,48 @@ html.dark body {
 }
 
 /* 3. Typography Hierarchy (AAA High Contrast) */
-.dark .text-slate-900,
-.dark .text-gray-900,
-.dark .text-zinc-900 { 
+.dark .text-slate-900:not([class*="dark:text-"]),
+.dark .text-gray-900:not([class*="dark:text-"]),
+.dark .text-zinc-900:not([class*="dark:text-"]) { 
   color: #f8fafc !important; 
 }
-.dark .text-slate-800,
-.dark .text-gray-800,
-.dark .text-zinc-800 { 
+.dark .text-slate-800:not([class*="dark:text-"]),
+.dark .text-gray-800:not([class*="dark:text-"]),
+.dark .text-zinc-800:not([class*="dark:text-"]) { 
   color: #f1f5f9 !important; 
 }
-.dark .text-slate-700,
-.dark .text-gray-700,
-.dark .text-zinc-700 { 
+.dark .text-slate-700:not([class*="dark:text-"]),
+.dark .text-gray-700:not([class*="dark:text-"]),
+.dark .text-zinc-700:not([class*="dark:text-"]) { 
   color: #e2e8f0 !important; 
 }
-.dark .text-slate-600,
-.dark .text-gray-600,
-.dark .text-zinc-600 { 
+.dark .text-slate-600:not([class*="dark:text-"]),
+.dark .text-gray-600:not([class*="dark:text-"]),
+.dark .text-zinc-600:not([class*="dark:text-"]) { 
   color: #cbd5e1 !important; 
 }
-.dark .text-slate-500,
-.dark .text-gray-500,
-.dark .text-zinc-500 { 
+.dark .text-slate-500:not([class*="dark:text-"]),
+.dark .text-gray-500:not([class*="dark:text-"]),
+.dark .text-zinc-500:not([class*="dark:text-"]) { 
   color: #94a3b8 !important; 
 }
-.dark .text-slate-400,
-.dark .text-gray-400,
-.dark .text-zinc-400 { 
+.dark .text-slate-400:not([class*="dark:text-"]),
+.dark .text-gray-400:not([class*="dark:text-"]),
+.dark .text-zinc-400:not([class*="dark:text-"]) { 
   color: #7e92ab !important; 
 }
-.dark .text-slate-300,
-.dark .text-gray-300,
-.dark .text-zinc-300 { 
+.dark .text-slate-300:not([class*="dark:text-"]),
+.dark .text-gray-300:not([class*="dark:text-"]),
+.dark .text-zinc-300:not([class*="dark:text-"]) { 
   color: #556882 !important; 
 }
-.dark .text-slate-200 { 
+.dark .text-slate-200:not([class*="dark:text-"]) { 
   color: #43546b !important; 
 }
-.dark .text-\[\#0f172a\] {
+.dark .text-\[\#0f172a\]:not([class*="dark:text-"]) {
   color: #f8fafc !important;
 }
-.dark .text-primary {
+.dark .text-primary:not([class*="dark:text-"]) {
   color: #38bdf8 !important;
 }
 
@@ -401,20 +401,20 @@ html.dark body {
 }
 
 /* 4. Precision Hairline Borders & Dividers */
-.dark .border-slate-50 {
+.dark .border-slate-50:not([class*="dark:border-"]) {
   border-color: rgba(255, 255, 255, 0.05) !important;
 }
-.dark .border-slate-100,
-.dark .border-gray-100,
-.dark [class*="border-slate-100\/"] { 
+.dark .border-slate-100:not([class*="dark:border-"]),
+.dark .border-gray-100:not([class*="dark:border-"]),
+.dark [class*="border-slate-100/"]:not([class*="dark:border-"]) { 
   border-color: rgba(255, 255, 255, 0.08) !important; 
 }
-.dark .border-slate-200,
-.dark .border-gray-200,
-.dark [class*="border-slate-200\/"] { 
+.dark .border-slate-200:not([class*="dark:border-"]),
+.dark .border-gray-200:not([class*="dark:border-"]),
+.dark [class*="border-slate-200/"]:not([class*="dark:border-"]) { 
   border-color: rgba(255, 255, 255, 0.12) !important; 
 }
-.dark .border-slate-300 { 
+.dark .border-slate-300:not([class*="dark:border-"]) { 
   border-color: rgba(255, 255, 255, 0.18) !important; 
 }
 .dark .border-white {
@@ -502,99 +502,155 @@ html.dark body {
 }
 
 /* 7. Status Badges & Priority Pills (Glowing OLED Glow, Never Blinding) */
+/* Exact class / opacity-variant matching prevents bg-*-50 from hijacking bg-*-500 fills */
 /* Emerald / Green */
-.dark [class*="bg-emerald-50"], .dark [class*="bg-emerald-100"],
-.dark [class*="bg-green-50"], .dark [class*="bg-green-100"] {
+.dark .bg-emerald-50:not([class*="dark:bg-"]),
+.dark [class*="bg-emerald-50/"]:not([class*="dark:bg-"]),
+.dark .bg-emerald-100:not([class*="dark:bg-"]),
+.dark [class*="bg-emerald-100/"]:not([class*="dark:bg-"]),
+.dark .bg-green-50:not([class*="dark:bg-"]),
+.dark [class*="bg-green-50/"]:not([class*="dark:bg-"]),
+.dark .bg-green-100:not([class*="dark:bg-"]),
+.dark [class*="bg-green-100/"]:not([class*="dark:bg-"]) {
   background-color: rgba(16, 185, 129, 0.16) !important;
 }
-.dark .text-emerald-600, .dark .text-green-600 {
+.dark .text-emerald-600:not([class*="dark:text-"]),
+.dark .text-green-600:not([class*="dark:text-"]) {
   color: #34d399 !important;
 }
-.dark [class*="border-emerald-100"], .dark [class*="border-emerald-200"],
-.dark [class*="border-emerald-300"], .dark [class*="border-green-200"] {
+.dark .border-emerald-100:not([class*="dark:border-"]),
+.dark .border-emerald-200:not([class*="dark:border-"]),
+.dark .border-emerald-300:not([class*="dark:border-"]),
+.dark .border-green-200:not([class*="dark:border-"]) {
   border-color: rgba(52, 211, 153, 0.3) !important;
 }
 
 /* Amber / Yellow / Orange */
-.dark [class*="bg-amber-50"], .dark [class*="bg-amber-100"],
-.dark [class*="bg-yellow-50"], .dark [class*="bg-yellow-100"],
-.dark [class*="bg-orange-50"], .dark [class*="bg-orange-100"] {
+.dark .bg-amber-50:not([class*="dark:bg-"]),
+.dark [class*="bg-amber-50/"]:not([class*="dark:bg-"]),
+.dark .bg-amber-100:not([class*="dark:bg-"]),
+.dark [class*="bg-amber-100/"]:not([class*="dark:bg-"]),
+.dark .bg-yellow-50:not([class*="dark:bg-"]),
+.dark [class*="bg-yellow-50/"]:not([class*="dark:bg-"]),
+.dark .bg-yellow-100:not([class*="dark:bg-"]),
+.dark [class*="bg-yellow-100/"]:not([class*="dark:bg-"]),
+.dark .bg-orange-50:not([class*="dark:bg-"]),
+.dark [class*="bg-orange-50/"]:not([class*="dark:bg-"]),
+.dark .bg-orange-100:not([class*="dark:bg-"]),
+.dark [class*="bg-orange-100/"]:not([class*="dark:bg-"]) {
   background-color: rgba(245, 158, 11, 0.16) !important;
 }
-.dark .text-amber-600, .dark .text-yellow-600, .dark .text-orange-600 {
+.dark .text-amber-600:not([class*="dark:text-"]),
+.dark .text-yellow-600:not([class*="dark:text-"]),
+.dark .text-orange-600:not([class*="dark:text-"]) {
   color: #fbbf24 !important;
 }
-.dark [class*="border-amber-100"], .dark [class*="border-amber-200"],
-.dark [class*="border-amber-300"], .dark [class*="border-yellow-200"] {
+.dark .border-amber-100:not([class*="dark:border-"]),
+.dark .border-amber-200:not([class*="dark:border-"]),
+.dark .border-amber-300:not([class*="dark:border-"]),
+.dark .border-yellow-200:not([class*="dark:border-"]) {
   border-color: rgba(251, 191, 36, 0.3) !important;
 }
 
 /* Blue / Sky / Cyan */
-.dark [class*="bg-blue-50"], .dark [class*="bg-blue-100"],
-.dark [class*="bg-sky-50"], .dark [class*="bg-sky-100"],
-.dark [class*="bg-cyan-50"], .dark [class*="bg-cyan-100"] {
+.dark .bg-blue-50:not([class*="dark:bg-"]),
+.dark [class*="bg-blue-50/"]:not([class*="dark:bg-"]),
+.dark .bg-blue-100:not([class*="dark:bg-"]),
+.dark [class*="bg-blue-100/"]:not([class*="dark:bg-"]),
+.dark .bg-sky-50:not([class*="dark:bg-"]),
+.dark [class*="bg-sky-50/"]:not([class*="dark:bg-"]),
+.dark .bg-sky-100:not([class*="dark:bg-"]),
+.dark [class*="bg-sky-100/"]:not([class*="dark:bg-"]),
+.dark .bg-cyan-50:not([class*="dark:bg-"]),
+.dark [class*="bg-cyan-50/"]:not([class*="dark:bg-"]),
+.dark .bg-cyan-100:not([class*="dark:bg-"]),
+.dark [class*="bg-cyan-100/"]:not([class*="dark:bg-"]) {
   background-color: rgba(59, 130, 246, 0.16) !important;
 }
-.dark .text-blue-600, .dark .text-sky-600 {
+.dark .text-blue-600:not([class*="dark:text-"]),
+.dark .text-sky-600:not([class*="dark:text-"]) {
   color: #60a5fa !important;
 }
-.dark [class*="border-blue-100"], .dark [class*="border-blue-200"],
-.dark [class*="border-blue-300"], .dark [class*="border-sky-200"] {
+.dark .border-blue-100:not([class*="dark:border-"]),
+.dark .border-blue-200:not([class*="dark:border-"]),
+.dark .border-blue-300:not([class*="dark:border-"]),
+.dark .border-sky-200:not([class*="dark:border-"]) {
   border-color: rgba(96, 165, 250, 0.3) !important;
 }
 
 /* Indigo */
-.dark [class*="bg-indigo-50"], .dark [class*="bg-indigo-100"] {
+.dark .bg-indigo-50:not([class*="dark:bg-"]),
+.dark [class*="bg-indigo-50/"]:not([class*="dark:bg-"]),
+.dark .bg-indigo-100:not([class*="dark:bg-"]),
+.dark [class*="bg-indigo-100/"]:not([class*="dark:bg-"]) {
   background-color: rgba(99, 102, 241, 0.16) !important;
 }
-.dark .text-indigo-600 {
+.dark .text-indigo-600:not([class*="dark:text-"]) {
   color: #818cf8 !important;
 }
-.dark [class*="border-indigo-100"], .dark [class*="border-indigo-200"],
-.dark [class*="border-indigo-300"] {
+.dark .border-indigo-100:not([class*="dark:border-"]),
+.dark .border-indigo-200:not([class*="dark:border-"]),
+.dark .border-indigo-300:not([class*="dark:border-"]) {
   border-color: rgba(129, 140, 248, 0.3) !important;
 }
 
 /* Purple / Violet */
-.dark [class*="bg-purple-50"], .dark [class*="bg-purple-100"],
-.dark [class*="bg-violet-50"], .dark [class*="bg-violet-100"] {
+.dark .bg-purple-50:not([class*="dark:bg-"]),
+.dark [class*="bg-purple-50/"]:not([class*="dark:bg-"]),
+.dark .bg-purple-100:not([class*="dark:bg-"]),
+.dark [class*="bg-purple-100/"]:not([class*="dark:bg-"]),
+.dark .bg-violet-50:not([class*="dark:bg-"]),
+.dark [class*="bg-violet-50/"]:not([class*="dark:bg-"]),
+.dark .bg-violet-100:not([class*="dark:bg-"]),
+.dark [class*="bg-violet-100/"]:not([class*="dark:bg-"]) {
   background-color: rgba(168, 85, 247, 0.16) !important;
 }
-.dark .text-purple-600, .dark .text-violet-600 {
+.dark .text-purple-600:not([class*="dark:text-"]),
+.dark .text-violet-600:not([class*="dark:text-"]) {
   color: #c084fc !important;
 }
-.dark [class*="border-purple-100"], .dark [class*="border-purple-200"],
-.dark [class*="border-purple-300"] {
+.dark .border-purple-100:not([class*="dark:border-"]),
+.dark .border-purple-200:not([class*="dark:border-"]),
+.dark .border-purple-300:not([class*="dark:border-"]) {
   border-color: rgba(192, 132, 252, 0.3) !important;
 }
 
 /* Red / Rose */
-.dark [class*="bg-red-50"], .dark [class*="bg-red-100"],
-.dark [class*="bg-rose-50"], .dark [class*="bg-rose-100"] {
+.dark .bg-red-50:not([class*="dark:bg-"]),
+.dark [class*="bg-red-50/"]:not([class*="dark:bg-"]),
+.dark .bg-red-100:not([class*="dark:bg-"]),
+.dark [class*="bg-red-100/"]:not([class*="dark:bg-"]),
+.dark .bg-rose-50:not([class*="dark:bg-"]),
+.dark [class*="bg-rose-50/"]:not([class*="dark:bg-"]),
+.dark .bg-rose-100:not([class*="dark:bg-"]),
+.dark [class*="bg-rose-100/"]:not([class*="dark:bg-"]) {
   background-color: rgba(244, 63, 94, 0.16) !important;
 }
-.dark .text-red-600, .dark .text-rose-600 {
+.dark .text-red-600:not([class*="dark:text-"]),
+.dark .text-rose-600:not([class*="dark:text-"]) {
   color: #fb7185 !important;
 }
-.dark [class*="border-red-100"], .dark [class*="border-red-200"],
-.dark [class*="border-red-300"], .dark [class*="border-rose-100"],
-.dark [class*="border-rose-200"] {
+.dark .border-red-100:not([class*="dark:border-"]),
+.dark .border-red-200:not([class*="dark:border-"]),
+.dark .border-red-300:not([class*="dark:border-"]),
+.dark .border-rose-100:not([class*="dark:border-"]),
+.dark .border-rose-200:not([class*="dark:border-"]) {
   border-color: rgba(251, 113, 133, 0.3) !important;
 }
 
 /* 8. Translucent Overlays & Glass */
-.dark .bg-white\/95 { background-color: rgba(15, 23, 42, 0.95) !important; }
-.dark .bg-white\/90 { background-color: rgba(15, 23, 42, 0.90) !important; }
-.dark .bg-white\/80 { background-color: rgba(15, 23, 42, 0.80) !important; }
-.dark .bg-white\/20 { background-color: rgba(255, 255, 255, 0.08) !important; }
-.dark .bg-white\/10 { background-color: rgba(255, 255, 255, 0.05) !important; }
-.dark .bg-white\/5  { background-color: rgba(255, 255, 255, 0.02) !important; }
+.dark .bg-white\/95:not([class*="dark:bg-"]) { background-color: rgba(15, 23, 42, 0.95) !important; }
+.dark .bg-white\/90:not([class*="dark:bg-"]) { background-color: rgba(15, 23, 42, 0.90) !important; }
+.dark .bg-white\/80:not([class*="dark:bg-"]) { background-color: rgba(15, 23, 42, 0.80) !important; }
+.dark .bg-white\/20:not([class*="dark:bg-"]) { background-color: rgba(255, 255, 255, 0.08) !important; }
+.dark .bg-white\/10:not([class*="dark:bg-"]) { background-color: rgba(255, 255, 255, 0.05) !important; }
+.dark .bg-white\/5:not([class*="dark:bg-"])  { background-color: rgba(255, 255, 255, 0.02) !important; }
 
 /* Modal Backdrops */
-.dark [class*="bg-slate-900\/60"],
-.dark [class*="bg-slate-900\/70"],
-.dark [class*="bg-slate-900\/80"],
-.dark [class*="bg-black\/60"] {
+.dark [class*="bg-slate-900/60"],
+.dark [class*="bg-slate-900/70"],
+.dark [class*="bg-slate-900/80"],
+.dark [class*="bg-black/60"] {
   background-color: rgba(0, 0, 0, 0.75) !important;
   backdrop-filter: blur(8px) !important;
 }
@@ -636,8 +692,8 @@ html.dark body {
 .dark .from-\[\#fcfdfe\] { --tw-gradient-from: #070b14 !important; }
 
 /* Footer dark bg stays dark */
-.dark .bg-slate-900 { background-color: #05080e !important; }
-.dark .border-slate-800 { border-color: rgba(255, 255, 255, 0.08) !important; }
+.dark .bg-slate-900:not([class*="dark:bg-"]) { background-color: #05080e !important; }
+.dark .border-slate-800:not([class*="dark:border-"]) { border-color: rgba(255, 255, 255, 0.08) !important; }
 
 /* ===== DARK MODE — PROSE / RICH CONTENT OVERRIDES ===== */
 /* prose-invert handles most elements, these cover edge cases from WYSIWYG content */
