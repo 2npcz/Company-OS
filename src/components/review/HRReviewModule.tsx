@@ -102,10 +102,10 @@ const HRReviewModule: React.FC<Props> = ({ user, cycles, allReviews, employees =
     setCycleForm({
       name: cycle.name,
       cycleType: cycle.cycleType,
-      startDate: cycle.startDate?.split(' ')[0] || '',
-      endDate: cycle.endDate?.split(' ')[0] || '',
-      reviewStartDate: cycle.reviewStartDate?.split(' ')[0] || '',
-      reviewEndDate: cycle.reviewEndDate?.split(' ')[0] || '',
+      startDate: cycle.startDate?.split('T')[0].split(' ')[0] || '',
+      endDate: cycle.endDate?.split('T')[0].split(' ')[0] || '',
+      reviewStartDate: cycle.reviewStartDate?.split('T')[0].split(' ')[0] || '',
+      reviewEndDate: cycle.reviewEndDate?.split('T')[0].split(' ')[0] || '',
       status: cycle.status,
       isActive: cycle.isActive,
     });
@@ -377,7 +377,7 @@ const HRReviewModule: React.FC<Props> = ({ user, cycles, allReviews, employees =
                 <div>
                   <p className="font-medium text-sm text-slate-900">{cycle.name}</p>
                   <p className="text-xs text-slate-400">
-                    {cycle.startDate?.split(' ')[0]} — {cycle.endDate?.split(' ')[0]}
+                    {cycle.startDate?.split('T')[0].split(' ')[0]} — {cycle.endDate?.split('T')[0].split(' ')[0]}
                     {cycle.isActive && <span className="ml-2 text-green-600 font-semibold">Active</span>}
                   </p>
                 </div>
