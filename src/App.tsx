@@ -425,6 +425,32 @@ const AppContent: React.FC = () => {
     }
   }, [user, isLoading]);
 
+  // Keep the browser hash honest when a user lands on a route their role cannot access
+  useEffect(() => {
+    if (!user || isLoading) return;
+    const role = user.role;
+    const isAdminOrHR = role === 'ADMIN' || role === 'HR';
+    const isLeadership = isAdminOrHR || role === 'MANAGER' || role === 'TEAM_LEAD' || role === 'MANAGEMENT';
+    const canViewReports = isAdminOrHR || role === 'MANAGEMENT';
+    const isSuperAdmin = role === 'SUPER_ADMIN';
+
+    const denied =
+      (currentPath === 'super-admin' && !isSuperAdmin) ||
+      (currentPath === 'upgrade' && !isAdminOrHR) ||
+      (currentPath === 'employees' && !isLeadership) ||
+      (currentPath === 'attendance-audit' && !isLeadership) ||
+      (currentPath === 'attendance-devices' && !isAdminOrHR) ||
+      (currentPath === 'admin-notifications' && !isAdminOrHR) ||
+      (currentPath === 'organization' && !isAdminOrHR) ||
+      (currentPath === 'reports' && !canViewReports);
+
+    if (denied) {
+      setCurrentPath('dashboard');
+      setNavParams(null);
+      replaceRoute('dashboard', null);
+    }
+  }, [user, isLoading, currentPath]);
+
   // Push subscription handled via PushPermissionPrompt (soft-gate, user-initiated)
 
   const handleNavigate = (path: string, params?: any) => {

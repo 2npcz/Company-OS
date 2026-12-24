@@ -1,7 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
 import { Plus, Calendar, AlertTriangle, Send, RefreshCw, X, AlertCircle, Info } from 'lucide-react';
-import { employeeService } from '../../services/employeeService';
 import { hrService } from '../../services/hrService';
 import HelpButton from '../onboarding/HelpButton';
 import { LeaveBalance, LeaveRequest, Holiday, AppConfig, Shift, CustomLeaveType } from '../../types';
@@ -145,13 +144,16 @@ const EmployeeLeaveFlow: React.FC<Props> = ({ user, balance, history, onRefresh,
     }
 
     try {
-      await employeeService.applyForLeave({
+      await hrService.saveLeaveRequest({
+        employeeId: user.id,
+        employeeName: user.name,
         type: formData.type as any,
         startDate: formData.start,
         endDate: formData.end,
         totalDays: calculatedDays,
-        reason: formData.reason
-      }, user);
+        reason: formData.reason,
+        appliedDate: new Date().toISOString(),
+      });
       setShowForm(false);
       setFormData({ type: leaveTypes[0]?.id || 'ANNUAL', start: '', end: '', reason: '' });
       onRefresh();
