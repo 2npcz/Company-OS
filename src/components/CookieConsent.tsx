@@ -46,11 +46,13 @@ const CookieConsent: React.FC = () => {
     localStorage.setItem(STORAGE_KEY, 'accepted');
     loadGoogleAnalytics();
     setVisible(false);
+    window.dispatchEvent(new Event('openhr-cookie-consent-change'));
   };
 
   const handleDecline = () => {
     localStorage.setItem(STORAGE_KEY, 'declined');
     setVisible(false);
+    window.dispatchEvent(new Event('openhr-cookie-consent-change'));
   };
 
   if (!visible || hiddenOnRoute) return null;

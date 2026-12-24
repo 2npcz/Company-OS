@@ -40,22 +40,30 @@ export const PushPermissionPrompt: React.FC<Props> = ({ userId, organizationId }
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!userId || !organizationId) return;
-    if (isSnoozed(userId)) return;
+    const evaluate = () => {
+      if (!userId || !organizationId) return;
+      if (isSnoozed(userId)) return;
+      // Avoid overlapping the CookieConsent banner before the user responds to it
+      if (!localStorage.getItem('openhr-cookie-consent')) return;
 
-    const iosNotInstalled = isIOS() && !isStandalone();
-    if (iosNotInstalled) {
-      setMode('ios-install');
+      const iosNotInstalled = isIOS() && !isStandalone();
+      if (iosNotInstalled) {
+        setMode('ios-install');
+        setVisible(true);
+        return;
+      }
+
+      if (!isPushSupported()) return;
+      const status = getPushPermissionStatus();
+      if (status !== 'default') return;
+
+      setMode('enable');
       setVisible(true);
-      return;
-    }
+    };
 
-    if (!isPushSupported()) return;
-    const status = getPushPermissionStatus();
-    if (status !== 'default') return;
-
-    setMode('enable');
-    setVisible(true);
+    evaluate();
+    window.addEventListener('openhr-cookie-consent-change', evaluate);
+    return () => window.removeEventListener('openhr-cookie-consent-change', evaluate);
   }, [userId, organizationId]);
 
   if (!visible || !userId) return null;
