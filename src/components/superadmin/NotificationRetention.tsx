@@ -105,7 +105,7 @@ const NotificationRetention: React.FC<NotificationRetentionProps> = ({ onMessage
       const { error, count } = await supabase
         .from('notifications')
         .delete({ count: 'exact' })
-        .lt('created_at', new Date().toISOString());
+        .lt('created', new Date().toISOString());
 
       if (error) throw error;
       const deleted = count || 0;
