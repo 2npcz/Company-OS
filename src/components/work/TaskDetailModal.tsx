@@ -609,7 +609,7 @@ export const TaskDetailModal: React.FC<Props> = ({
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-slate-500 font-medium">
-                    Daily work progress and hours logged for EcoGlobal Trading BD
+                    Daily work progress and hours logged
                   </span>
                   <button
                     onClick={() => setShowWorkUpdateForm(!showWorkUpdateForm)}

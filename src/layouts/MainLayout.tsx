@@ -5,6 +5,7 @@ import NotificationBell from '../components/notifications/NotificationBell';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { SubscriptionBanner } from '../components/subscription';
+import { organizationService } from '../services/organization.service';
 
 
 interface MainLayoutProps {
@@ -17,6 +18,19 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, currentPath, onNaviga
   const { user, logout } = useAuth();
   const { darkMode, setDarkModePreference } = useTheme();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [companyName, setCompanyName] = useState('Company OS');
+
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    organizationService
+      .getConfig()
+      .then((cfg) => {
+        if (active && cfg?.companyName) setCompanyName(cfg.companyName);
+      })
+      .catch(() => { /* keep fallback */ });
+    return () => { active = false; };
+  }, [user?.organizationId]);
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;
@@ -64,6 +78,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, currentPath, onNaviga
           onLogout={handleLogout} 
           role={user.role} 
           user={user}
+          companyName={companyName}
         />
       </div>
 
@@ -83,10 +98,10 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, currentPath, onNaviga
                  <div className="p-1 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden md:hidden flex-shrink-0">
                     <img src="/img/logo.png" className="w-9 h-9 object-contain" alt="Logo" />
                  </div>
-                 <h2 className="font-bold text-lg tracking-tight text-slate-900 dark:text-white md:hidden truncate min-w-0">EcoGlobal Trading BD</h2>
+                 <h2 className="font-bold text-lg tracking-tight text-slate-900 dark:text-white md:hidden truncate min-w-0">{companyName}</h2>
                  <div className="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full border bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-cyan-400 border-slate-100 dark:border-slate-700/60 shadow-xs">
                    <Database size={13} className="text-primary dark:text-cyan-400 animate-pulse" />
-                   <span className="text-[9px] font-bold uppercase tracking-widest">EcoGlobal BD · Company OS</span>
+                   <span className="text-[9px] font-bold uppercase tracking-widest truncate max-w-[260px]">{companyName} · Company OS</span>
                  </div>
               </div>
            </div>

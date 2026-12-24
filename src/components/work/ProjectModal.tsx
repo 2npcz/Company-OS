@@ -127,7 +127,7 @@ export const ProjectModal: React.FC<Props> = ({ mode, project, employees, onClos
                 {mode === 'create' ? 'Create New Project' : 'Edit Project'}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                EcoGlobal Trading BD Work Management
+                Work Management
               </p>
             </div>
           </div>

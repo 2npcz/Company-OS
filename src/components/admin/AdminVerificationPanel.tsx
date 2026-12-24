@@ -171,7 +171,7 @@ export const AdminVerificationPanel: React.FC = () => {
             All users are fully verified
           </p>
           <p className="text-xs text-emerald-700/80 dark:text-emerald-400/80 max-w-md">
-            No accounts are currently awaiting email verification in EcoGlobal Trading BD.
+            No accounts are currently awaiting email verification in your organization.
           </p>
         </div>
       ) : (

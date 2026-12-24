@@ -27,9 +27,10 @@ interface SidebarProps {
   onLogout: () => void;
   role: string;
   user?: any;
+  companyName?: string;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ currentPath, onNavigate, onLogout, role, user }) => {
+const Sidebar: React.FC<SidebarProps> = ({ currentPath, onNavigate, onLogout, role, user, companyName = 'Company OS' }) => {
   const isSuperAdmin = role === 'SUPER_ADMIN';
 
   // Super Admin has a different menu
@@ -64,10 +65,10 @@ const Sidebar: React.FC<SidebarProps> = ({ currentPath, onNavigate, onLogout, ro
       {/* Company Brand Header */}
       <div className="px-6 py-4 flex items-center gap-3 border-b border-slate-100/80 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/40">
         <div className="p-1.5 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700/60 shadow-xs flex-shrink-0">
-          <img src="/img/logo.png" alt="EcoGlobal Logo" className="w-8 h-8 object-contain" />
+          <img src="/img/logo.png" alt={`${companyName} Logo`} className="w-8 h-8 object-contain" />
         </div>
         <div className="min-w-0 flex-1">
-          <h1 className="text-xs font-bold text-slate-900 dark:text-white truncate tracking-tight">EcoGlobal Trading BD</h1>
+          <h1 className="text-xs font-bold text-slate-900 dark:text-white truncate tracking-tight">{companyName}</h1>
           <p className="text-[10px] font-bold text-primary dark:text-cyan-400 uppercase tracking-widest">Company OS</p>
         </div>
       </div>
@@ -127,7 +128,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentPath, onNavigate, onLogout, ro
           </button>
 
           <div className="text-center">
-            <p className="text-[10px] font-semibold text-slate-300 dark:text-slate-600 uppercase tracking-[0.25em]">EcoGlobal Trading BD · OS</p>
+            <p className="text-[10px] font-semibold text-slate-300 dark:text-slate-600 uppercase tracking-[0.25em] truncate">{companyName} · OS</p>
           </div>
         </div>
       </nav>

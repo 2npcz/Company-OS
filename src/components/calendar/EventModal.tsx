@@ -149,7 +149,7 @@ export const EventModal: React.FC<Props> = ({
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                 {mode === 'create' ? 'Schedule Company Event' : 'Edit Event'}
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">EcoGlobal Trading BD Calendar</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Company Calendar</p>
             </div>
           </div>
           <button

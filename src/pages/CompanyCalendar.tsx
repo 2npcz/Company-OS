@@ -145,7 +145,7 @@ export const CompanyCalendar: React.FC<Props> = ({ user, onNavigate }) => {
     return (
       <div className="h-96 flex flex-col items-center justify-center gap-3 text-slate-400">
         <Loader2 className="animate-spin text-indigo-600" size={36} />
-        <span className="text-sm font-medium">Loading EcoGlobal Trading BD Calendar...</span>
+        <span className="text-sm font-medium">Loading Company Calendar...</span>
       </div>
     );
   }
@@ -174,11 +174,11 @@ export const CompanyCalendar: React.FC<Props> = ({ user, onNavigate }) => {
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Company Calendar</h1>
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60">
-                EcoGlobal OS
+                Company OS
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              EcoGlobal Trading BD • Unified Holidays, Events, Leaves & Project Deadlines
+              Unified Holidays, Events, Leaves & Project Deadlines
             </p>
           </div>
         </div>
@@ -402,7 +402,7 @@ export const CompanyCalendar: React.FC<Props> = ({ user, onNavigate }) => {
 
           {/* Quick Schedule Notice */}
           <div className="bg-slate-50 dark:bg-slate-900/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 space-y-1">
-            <span className="font-bold text-slate-700 dark:text-slate-200 block">EcoGlobal Standard Schedule</span>
+            <span className="font-bold text-slate-700 dark:text-slate-200 block">Standard Schedule</span>
             <p className="leading-relaxed">
               Standard working hours: 09:00 — 18:00 (Asia/Dhaka). Weekly weekend observed on <strong>Friday</strong>.
             </p>

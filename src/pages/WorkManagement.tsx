@@ -129,7 +129,7 @@ export const WorkManagement: React.FC<Props> = ({
     return (
       <div className="h-96 flex flex-col items-center justify-center gap-3 text-slate-400">
         <Loader2 className="animate-spin text-indigo-600" size={36} />
-        <span className="text-sm font-medium">Loading EcoGlobal Trading BD Work Center...</span>
+        <span className="text-sm font-medium">Loading Work Center...</span>
       </div>
     );
   }
@@ -162,7 +162,7 @@ export const WorkManagement: React.FC<Props> = ({
               </span>
             </div>
             <p className="text-xs text-slate-500 mt-0.5">
-              EcoGlobal Trading BD • Projects, Kanban, Tasks & Workflow Distribution
+              Projects, Kanban, Tasks & Workflow Distribution
             </p>
           </div>
         </div>

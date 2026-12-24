@@ -150,7 +150,7 @@ export const TaskModal: React.FC<Props> = ({
                 {mode === 'create' ? 'Create New Task' : 'Edit Task'}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                EcoGlobal Trading BD Work Management
+                Work Management
               </p>
             </div>
           </div>
