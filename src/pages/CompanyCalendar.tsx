@@ -8,12 +8,9 @@ import {
   Loader2,
   List,
   Grid,
-  MapPin,
-  Clock,
   User,
   PartyPopper,
   AlertTriangle,
-  Briefcase,
 } from 'lucide-react';
 import {
   UnifiedCalendarItem,
@@ -21,7 +18,7 @@ import {
   Department,
 } from '../types';
 import { calendarService, BANGLADESH_STANDARD_HOLIDAYS } from '../services/calendar.service';
-import { hrService } from '../services/hrService';
+import { departmentService } from '../services/department.service';
 import { CalendarGrid } from '../components/calendar/CalendarGrid';
 import { AgendaView } from '../components/calendar/AgendaView';
 import { EventModal } from '../components/calendar/EventModal';
@@ -41,7 +38,7 @@ export const CompanyCalendar: React.FC<Props> = ({ user, onNavigate }) => {
 
   const [items, setItems] = useState<UnifiedCalendarItem[]>([]);
   const [rawEvents, setRawEvents] = useState<CompanyEvent[]>([]);
-  const [departments, setDepartments] = useState<string[]>([]);
+  const [departments, setDepartments] = useState<Department[]>([]);
 
   // Category Filter
   const [selectedCategory, setSelectedCategory] = useState<'ALL' | 'EVENT' | 'HOLIDAY' | 'LEAVE' | 'WORK'>('ALL');
@@ -72,7 +69,7 @@ export const CompanyCalendar: React.FC<Props> = ({ user, onNavigate }) => {
       const [unified, events, depts] = await Promise.all([
         calendarService.getUnifiedCalendar(startRange, endRange),
         calendarService.getEvents(),
-        hrService.getDepartments().catch(() => []),
+        departmentService.getDepartments().catch(() => [] as Department[]),
       ]);
 
       setItems(unified);

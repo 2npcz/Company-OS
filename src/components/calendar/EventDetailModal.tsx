@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   X,
   Calendar,
@@ -7,13 +7,20 @@ import {
   ExternalLink,
   Trash2,
   Edit3,
-  User,
-  CheckCircle2,
   Briefcase,
-  AlertTriangle,
 } from 'lucide-react';
 import { UnifiedCalendarItem, Role } from '../../types';
 import { calendarService } from '../../services/calendar.service';
+
+const isSafeHttpUrl = (url?: string): boolean => {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+};
 
 interface Props {
   item: UnifiedCalendarItem;
@@ -33,7 +40,20 @@ export const EventDetailModal: React.FC<Props> = ({
   onNavigateToTask,
 }) => {
   const isCompanyEvent = item.type === 'EVENT' && item.entityId;
-  const canManage = userRole === 'ADMIN' || userRole === 'HR' || userRole === 'MANAGER';
+  const canManage =
+    userRole === 'ADMIN' ||
+    userRole === 'HR' ||
+    userRole === 'MANAGER' ||
+    userRole === 'MANAGEMENT' ||
+    userRole === 'SUPER_ADMIN';
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
 
   const handleDelete = async () => {
     if (!item.entityId) return;
@@ -46,8 +66,17 @@ export const EventDetailModal: React.FC<Props> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200"
+      role="dialog"
+      aria-modal="true"
+      aria-label={item.title}
+      onClick={onClose}
+    >
+      <div
+        className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col animate-in zoom-in-95 duration-200"
+        onClick={e => e.stopPropagation()}
+      >
         {/* Header colored banner */}
         <div
           className="p-5 text-white flex items-start justify-between relative"
@@ -61,6 +90,7 @@ export const EventDetailModal: React.FC<Props> = ({
           </div>
           <button
             onClick={onClose}
+            aria-label="Close"
             className="p-1.5 text-white/80 hover:text-white hover:bg-white/20 rounded-lg transition-colors cursor-pointer"
           >
             <X size={18} />
@@ -103,7 +133,7 @@ export const EventDetailModal: React.FC<Props> = ({
             )}
 
             {/* Meeting Link */}
-            {item.meetingLink && (
+            {isSafeHttpUrl(item.meetingLink) && (
               <div className="pt-1">
                 <a
                   href={item.meetingLink}

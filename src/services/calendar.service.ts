@@ -172,14 +172,15 @@ export const calendarService = {
     if (updates.departmentId !== undefined) payload.department_id = updates.departmentId || null;
     if (updates.color !== undefined) payload.color = updates.color;
 
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from('company_events')
       .update(payload)
       .eq('id', id)
-      .eq('organization_id', orgId);
+      .eq('organization_id', orgId)
+      .select('id');
 
-    if (error) {
-      console.error('[CalendarService] updateEvent error:', error.message);
+    if (error || !data || data.length === 0) {
+      if (error) console.error('[CalendarService] updateEvent error:', error.message);
       return false;
     }
     return true;
@@ -190,14 +191,15 @@ export const calendarService = {
     const orgId = await resolveOrgId();
     if (!orgId) return false;
 
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from('company_events')
       .delete()
       .eq('id', id)
-      .eq('organization_id', orgId);
+      .eq('organization_id', orgId)
+      .select('id');
 
-    if (error) {
-      console.error('[CalendarService] deleteEvent error:', error.message);
+    if (error || !data || data.length === 0) {
+      if (error) console.error('[CalendarService] deleteEvent error:', error.message);
       return false;
     }
     return true;

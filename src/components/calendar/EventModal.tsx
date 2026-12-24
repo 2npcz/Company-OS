@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { X, Calendar as CalendarIcon, Clock, MapPin, Link2, Loader2, AlertCircle } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, Calendar as CalendarIcon, MapPin, Link2, Loader2, AlertCircle } from 'lucide-react';
 import { CompanyEvent, CompanyEventType, Department } from '../../types';
 import { calendarService } from '../../services/calendar.service';
 
@@ -7,7 +7,7 @@ interface Props {
   mode: 'create' | 'edit';
   event?: CompanyEvent | null;
   defaultDate?: string;
-  departments?: any[];
+  departments?: Department[];
   onClose: () => void;
   onSaved: () => void;
 }
@@ -36,7 +36,7 @@ export const EventModal: React.FC<Props> = ({
   mode,
   event,
   defaultDate,
-  departments,
+  departments = [],
   onClose,
   onSaved,
 }) => {
@@ -61,10 +61,22 @@ export const EventModal: React.FC<Props> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) {
       setError('Event title is required');
+      return;
+    }
+    if (endTime && new Date(endTime).getTime() < new Date(startTime).getTime()) {
+      setError('End time cannot be before start time');
       return;
     }
 
@@ -86,7 +98,7 @@ export const EventModal: React.FC<Props> = ({
           color,
         });
       } else if (event?.id) {
-        await calendarService.updateEvent(event.id, {
+        const ok = await calendarService.updateEvent(event.id, {
           title: title.trim(),
           description: description.trim() || undefined,
           eventType,
@@ -98,6 +110,10 @@ export const EventModal: React.FC<Props> = ({
           departmentId: departmentId || undefined,
           color,
         });
+        if (!ok) {
+          setError('Could not update event. You may not have permission or the event no longer exists.');
+          return;
+        }
       }
       onSaved();
       onClose();
@@ -109,8 +125,17 @@ export const EventModal: React.FC<Props> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90vh] transition-colors">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200"
+      role="dialog"
+      aria-modal="true"
+      aria-label={mode === 'create' ? 'Schedule Company Event' : 'Edit Event'}
+      onClick={onClose}
+    >
+      <div
+        className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90vh] transition-colors animate-in zoom-in-95 duration-200"
+        onClick={e => e.stopPropagation()}
+      >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-3">
@@ -128,7 +153,9 @@ export const EventModal: React.FC<Props> = ({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close"
             className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
           >
             <X size={20} />
