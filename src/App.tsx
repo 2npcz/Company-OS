@@ -668,6 +668,12 @@ const AppContent: React.FC = () => {
   );
 };
 
+const PublicCookieConsent: React.FC = () => {
+  const { user } = useAuth();
+  if (user) return null;
+  return <CookieConsent />;
+};
+
 const App: React.FC = () => {
   return (
     <AuthProvider>
@@ -678,7 +684,7 @@ const App: React.FC = () => {
               <AppContent />
               <SearchDialog />
               <Analytics />
-              <CookieConsent />
+              <PublicCookieConsent />
               <PWAUpdateBanner />
             </SearchProvider>
           </ToastProvider>
