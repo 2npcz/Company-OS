@@ -130,11 +130,17 @@ export const createCheckInSyncQueue = (
   const deadLetterTtlMs = opts.deadLetterTtlMs ?? QUEUE_DEFAULTS.deadLetterTtlMs;
   const maxEntries = opts.maxEntries ?? QUEUE_DEFAULTS.maxEntries;
 
-  // Helper: read → evict expired DL → return. Every public mutator
-  // routes through this so evictions are automatic and lazy.
+  // Helper: read → evict expired DL + recover stale IN_FLIGHT → persist if changed → return.
   const loadFresh = (now: number): CheckInSyncEntry[] => {
     const env = readEnvelope(storageKey);
-    return evictExpiredDeadLetters(env.entries, now, deadLetterTtlMs);
+    const next = evictExpiredDeadLetters(env.entries, now, deadLetterTtlMs);
+    const changed =
+      next.length !== env.entries.length ||
+      next.some((e, i) => e.status !== env.entries[i]?.status);
+    if (changed) {
+      writeEnvelope(storageKey, { schemaVersion: SCHEMA_VERSION, entries: next });
+    }
+    return next;
   };
 
   const save = (entries: CheckInSyncEntry[]) => {
