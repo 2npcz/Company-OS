@@ -133,17 +133,28 @@ const notifyLineManagerOfLate = async (data: Attendance): Promise<void> => {
 
 // Combine YYYY-MM-DD date + HH:mm[:ss] time into ISO timestamp for timestamptz columns.
 // If value already looks like an ISO timestamp, pass through.
-function hhmmToISO(hhmm: string | undefined, dateYMD?: string): string | null {
+// When `rolloverAfterHHMM` is supplied and the target time is earlier (overnight night shift),
+// advance the calendar date by 1 day.
+function hhmmToISO(hhmm: string | undefined, dateYMD?: string, rolloverAfterHHMM?: string): string | null {
   if (!hhmm || hhmm === '-' || String(hhmm).trim() === '') return null;
   if (/T\d{2}:\d{2}/.test(hhmm)) return hhmm; // already ISO
-  const date = dateYMD || new Date().toISOString().split('T')[0];
+  const now = new Date();
+  const baseDate = dateYMD || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   const parts = String(hhmm).split(':');
   if (parts.length < 2) return null;
   const h = parts[0].padStart(2, '0');
   const m = parts[1].padStart(2, '0');
   const s = (parts[2] || '00').padStart(2, '0');
-  const iso = new Date(`${date}T${h}:${m}:${s}`);
-  return isNaN(iso.getTime()) ? null : iso.toISOString();
+  let iso = new Date(`${baseDate}T${h}:${m}:${s}`);
+  if (isNaN(iso.getTime())) return null;
+  if (rolloverAfterHHMM) {
+    const afterNorm = rolloverAfterHHMM.slice(0, 5);
+    const currNorm = `${h}:${m}`;
+    if (/^\d{2}:\d{2}$/.test(afterNorm) && currNorm < afterNorm) {
+      iso.setDate(iso.getDate() + 1);
+    }
+  }
+  return iso.toISOString();
 }
 
 const buildAttendancePayload = (data: Attendance, orgId: string | undefined): any => ({
@@ -168,7 +179,7 @@ function isoToHHMM(val: string | null | undefined): string {
   if (/^\d{2}:\d{2}/.test(val)) return val.slice(0, 5); // already HH:mm
   const d = new Date(val);
   if (isNaN(d.getTime())) return val;
-  return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
+  return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
 }
 
 const mapAttendance = (r: any): Attendance => ({
@@ -203,7 +214,8 @@ export const attendanceService = {
     const maxRows = options.maxRows || 2000;
     const skipSelfieUrls = options.skipSelfieUrls ?? false;
     const orgId = apiClient.getOrganizationId() || '';
-    const cacheKey = `${since}|${until}|${employeeId}|${orgId}`;
+    const role = apiClient.getAuthRole() || '';
+    const cacheKey = `${since}|${until}|${employeeId}|${orgId}|${role}|${maxRows}|${skipSelfieUrls}`;
 
     const cached = attCache.get(cacheKey);
     if (cached && Date.now() - cached.ts < ATT_CACHE_TTL) return cached.data;
@@ -214,10 +226,6 @@ export const attendanceService = {
         return [];
       }
       try {
-        const role = apiClient.getAuthRole();
-        const isCrossOrg = role === 'ADMIN' || role === 'HR';
-        console.log('[AttendanceService] Fetching — orgId:', orgId, 'role:', role, 'crossOrg:', isCrossOrg);
-
         // Paginate through Supabase (capped at 1000 rows per request)
         const PAGE_SIZE = 1000;
         const allData: any[] = [];
@@ -229,7 +237,7 @@ export const attendanceService = {
             .order('date', { ascending: false })
             .range(offset, offset + PAGE_SIZE - 1);
 
-          if (orgId && !isCrossOrg) query = query.eq('organization_id', orgId);
+          if (orgId)      query = query.eq('organization_id', orgId);
           if (since)      query = query.gte('date', since);
           if (until)      query = query.lte('date', until);
           if (employeeId) query = query.eq('employee_id', employeeId);
@@ -243,8 +251,6 @@ export const attendanceService = {
         }
 
         const result = allData.map(mapAttendance);
-        const tasyeeaRecords = result.filter(r => r.employeeName?.toLowerCase().includes('tasyeea'));
-        console.log('[AttendanceService] Total records:', result.length, '(pages fetched:', Math.ceil(offset / PAGE_SIZE) + ')', '| Tasyeea records:', tasyeeaRecords.length);
 
         // Resolve signed URLs for selfies (private bucket — public URLs return 403).
         // Skip when caller only needs counts/metadata (e.g. dashboard stats).
@@ -327,15 +333,17 @@ export const attendanceService = {
       createdId = created.id;
     } catch (err: any) {
       const syncErr = classifySyncError(err);
-      try {
-        checkInSyncQueue.enqueue({
-          kind: 'CHECK_IN',
-          payload: data,
-          occurredAt: Date.now(),
-        });
-        console.warn('[AttendanceService] Check-in enqueued for later sync:', syncErr.code);
-      } catch (enqueueErr) {
-        console.error('[AttendanceService] Could not enqueue check-in:', enqueueErr);
+      if (syncErr.retryable) {
+        try {
+          checkInSyncQueue.enqueue({
+            kind: 'CHECK_IN',
+            payload: data,
+            occurredAt: Date.now(),
+          });
+          console.warn('[AttendanceService] Check-in enqueued for later sync:', syncErr.code);
+        } catch (enqueueErr) {
+          console.error('[AttendanceService] Could not enqueue check-in:', enqueueErr);
+        }
       }
       throw err;
     }
@@ -416,24 +424,33 @@ export const attendanceService = {
 
   async updateAttendance(id: string, data: Partial<Attendance>) {
     if (!isSupabaseConfigured()) return;
-    // Resolve target date for time→timestamp conversion: explicit data.date, then existing row.
+    // Resolve target date & check-in time for overnight shift rollover.
     let targetDate = data.date;
-    if (!targetDate && (data.checkIn || data.checkOut)) {
+    let checkInRef = data.checkIn;
+    if ((!targetDate && (data.checkIn || data.checkOut)) || (data.checkOut && !checkInRef)) {
       const { data: existing } = await supabase
         .from('attendance')
-        .select('date')
+        .select('date, check_in')
         .eq('id', id.trim())
         .single();
-      targetDate = existing?.date;
+      if (!targetDate) targetDate = existing?.date;
+      if (!checkInRef && existing?.check_in) checkInRef = isoToHHMM(existing.check_in);
     }
     const updates: any = {};
     if (data.date)     updates.date = data.date;
     if (data.checkIn)  updates.check_in = hhmmToISO(data.checkIn, targetDate);
-    if (data.checkOut) updates.check_out = hhmmToISO(data.checkOut, targetDate);
+    if (data.checkOut) updates.check_out = hhmmToISO(data.checkOut, targetDate, checkInRef);
     if (data.remarks !== undefined) updates.remarks = data.remarks;
     if (data.status)   updates.status = data.status;
-    const { error } = await supabase.from('attendance').update(updates).eq('id', id.trim());
+    const { data: updated, error } = await supabase
+      .from('attendance')
+      .update(updates)
+      .eq('id', id.trim())
+      .select('id');
     if (error) throw error;
+    if (!updated || updated.length === 0) {
+      throw new Error('Attendance record not updated (insufficient permission or record missing)');
+    }
     attendanceService.clearCache();
     apiClient.notify();
   },
