@@ -59,7 +59,7 @@ const Leave: React.FC<LeaveProps> = ({ user, autoOpen, openLeaveId }) => {
   }
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500 pb-20">
+    <div className="space-y-8 animate-in fade-in duration-300 pb-20">
 
       {/* Subscription Warning */}
       {!canWrite && (

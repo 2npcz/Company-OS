@@ -44,7 +44,7 @@ export const OrgWorkflow: React.FC<Props> = ({ departments, workflows, onUpdateR
   };
 
   return (
-    <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden animate-in zoom-in duration-500">
+    <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden animate-in fade-in zoom-in-95 duration-300">
       <div className="p-8 bg-primary text-white">
          <h3 className="text-lg font-semibold uppercase tracking-wider flex items-center gap-3"><ShieldCheck size={20}/> Approval Matrix</h3>
          <p className="text-white/80 text-xs mt-1 font-medium">Configure exception rules. By default, leaves go to Line Managers first.</p>

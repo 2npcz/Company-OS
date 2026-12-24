@@ -52,7 +52,7 @@ const PerformanceReview: React.FC<Props> = ({ user }) => {
   );
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500 pb-20">
+    <div className="space-y-8 animate-in fade-in duration-300 pb-20">
       {/* Data Fetch Error */}
       {error && (
         <div className="flex items-center gap-2 p-4 bg-amber-50 border border-amber-200 rounded-lg text-amber-700">

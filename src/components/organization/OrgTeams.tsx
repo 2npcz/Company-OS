@@ -13,7 +13,7 @@ interface Props {
 
 export const OrgTeams: React.FC<Props> = ({ teams, employees, onAdd, onEdit, onDelete }) => {
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden animate-in zoom-in duration-500">
+    <div className="bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden animate-in fade-in zoom-in-95 duration-300">
        <div className="p-5 md:p-6 bg-primary text-white flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-3"><Users size={20} /><h3 className="text-xs md:text-sm font-semibold uppercase tracking-wider">Management Teams</h3></div>
           <button onClick={onAdd} className="w-full sm:w-auto px-6 py-2 bg-white/10 rounded-xl text-[10px] font-semibold uppercase tracking-widest flex items-center justify-center gap-2"><Plus size={14}/> Create Team</button>

@@ -388,7 +388,7 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess, onRegisterClick, onBackTo
       <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary-light/40 dark:bg-cyan-500/10 blur-[100px] rounded-full -z-10"></div>
       <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-teal-500/5 dark:bg-indigo-500/10 blur-[100px] rounded-full -z-10"></div>
       
-      <div className="w-full max-w-[400px] animate-in fade-in zoom-in duration-500">
+      <div className="w-full max-w-[400px] animate-in fade-in zoom-in-95 duration-300">
         <div className="bg-white dark:bg-[#0f172a] md:shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:md:shadow-[0_20px_50px_rgba(0,0,0,0.6)] md:border border-slate-100 dark:border-slate-800/80 rounded-2xl overflow-hidden">
           
           <div className="p-8 md:p-12 space-y-10">

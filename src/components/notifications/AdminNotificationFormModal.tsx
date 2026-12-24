@@ -88,7 +88,7 @@ const AdminNotificationFormModal: React.FC<Props> = ({ employees, onClose, onSen
 
   return (
     <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden animate-in zoom-in max-h-[90vh] flex flex-col">
+      <div className="bg-white rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 max-h-[90vh] flex flex-col">
         <div className="p-8 bg-primary text-white flex justify-between items-center flex-shrink-0">
           <div className="flex items-center gap-3">
             <Bell size={20} />

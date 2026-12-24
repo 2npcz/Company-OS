@@ -17,7 +17,7 @@ export const ManagerDashboard: React.FC<Props> = ({ data, isLoading, onNavigate 
   const totalRemaining = balanceTypes.reduce((sum, t) => sum + ((data.userBalance?.[t.id] as number) || 0), 0);
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-700">
+    <div className="space-y-6 animate-in fade-in duration-300">
       <DashboardHeader 
         user={data.freshUser} 
         activeShift={data.activeShift} 

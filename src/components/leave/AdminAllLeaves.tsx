@@ -157,7 +157,7 @@ const AdminAllLeaves: React.FC<Props> = ({ requests, onEdit, onRefresh, readOnly
       {/* Delete Confirmation Modal */}
       {deleteTarget && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden animate-in zoom-in">
+          <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95">
             <div className="p-8 bg-rose-600 text-white flex justify-between items-center">
               <div className="flex items-center gap-3"><AlertTriangle size={20} /><h3 className="text-lg font-semibold uppercase tracking-tight">Confirm Delete</h3></div>
               <button onClick={() => setDeleteTarget(null)} className="hover:bg-white/10 p-2 rounded-lg transition-colors"><span className="sr-only">Close</span>✕</button>
@@ -183,7 +183,7 @@ const AdminAllLeaves: React.FC<Props> = ({ requests, onEdit, onRefresh, readOnly
       {/* Approve/Reject Modal */}
       {approveTarget && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden animate-in zoom-in">
+          <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in-95">
             <div className="p-8 bg-emerald-600 text-white flex justify-between items-center">
               <div className="flex items-center gap-3"><CheckCircle size={20} /><h3 className="text-lg font-semibold uppercase tracking-tight">Admin Review</h3></div>
               <button onClick={() => { setApproveTarget(null); setApproveRemarks(''); }} className="hover:bg-white/10 p-2 rounded-lg transition-colors"><span className="sr-only">Close</span>✕</button>

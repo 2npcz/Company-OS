@@ -105,7 +105,7 @@ export const CameraFeed: React.FC<Props> = ({
 
       {/* Success Overlay */}
       {showSuccess && (
-        <div className="absolute inset-0 bg-emerald-600/95 flex flex-col items-center justify-center z-20 animate-in zoom-in duration-200">
+        <div className="absolute inset-0 bg-emerald-600/95 flex flex-col items-center justify-center z-20 animate-in fade-in zoom-in-95 duration-200">
           <div className="p-4 bg-white rounded-full shadow-2xl mb-4">
             <CheckCircle2 size={48} className="text-emerald-500 animate-bounce" />
           </div>

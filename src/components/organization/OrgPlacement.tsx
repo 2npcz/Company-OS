@@ -12,7 +12,7 @@ interface Props {
 
 export const OrgPlacement: React.FC<Props> = ({ locations, onAdd, onEdit, onDelete }) => {
   return (
-    <div className="space-y-6 animate-in zoom-in duration-500">
+    <div className="space-y-6 animate-in fade-in zoom-in-95 duration-300">
       <div className="bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
         <div className="p-6 bg-primary text-white flex justify-between items-center">
            <div className="flex items-center gap-3"><MapPin size={20} /><h3 className="text-sm font-semibold uppercase tracking-wider">Office Geofences</h3></div>

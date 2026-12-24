@@ -1,4 +1,13 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+/* Consistent motion defaults: ease-out entry, 240ms default unless overridden by duration-* */
+@layer utilities {
+  .animate-in {
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    --tw-duration: 240ms;
+  }
+}
 
 /*
  * Bind the `dark:` variant to the .dark class rather than the OS setting.
@@ -799,6 +808,7 @@ html.dark body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

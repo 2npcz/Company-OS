@@ -14,7 +14,7 @@ interface Props {
 
 export const EmployeeDashboard: React.FC<Props> = ({ data, isLoading, onNavigate }) => {
   return (
-    <div className="space-y-4 md:space-y-6 animate-in fade-in duration-700">
+    <div className="space-y-4 md:space-y-6 animate-in fade-in duration-300">
       <DashboardHeader 
         user={data.freshUser} 
         activeShift={data.activeShift} 

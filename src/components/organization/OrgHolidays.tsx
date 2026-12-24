@@ -12,7 +12,7 @@ interface Props {
 
 export const OrgHolidays: React.FC<Props> = ({ holidays, onAdd, onEdit, onDelete }) => {
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden animate-in zoom-in duration-500">
+    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden animate-in fade-in zoom-in-95 duration-300">
        <div className="p-6 bg-primary text-white flex justify-between items-center">
           <div className="flex items-center gap-3"><Calendar size={20} /><h3 className="text-sm font-semibold uppercase tracking-wider">Holiday Calendar</h3></div>
           <button onClick={onAdd} className="p-2 bg-white/10 rounded-lg hover:bg-white/20"><Plus size={18} /></button>

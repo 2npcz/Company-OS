@@ -51,7 +51,7 @@ export const VerifyAccount: React.FC<VerifyAccountProps> = ({ token, onFinished 
       <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary-light blur-[100px] rounded-full -z-10"></div>
       <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-emerald-500/10 blur-[100px] rounded-full -z-10"></div>
 
-      <div className="w-full max-w-md bg-white rounded-xl shadow-xl border border-slate-100 p-10 animate-in zoom-in duration-300">
+      <div className="w-full max-w-md bg-white rounded-xl shadow-xl border border-slate-100 p-10 animate-in fade-in zoom-in-95 duration-300">
         <div className="flex flex-col items-center text-center gap-6">
           
           {status === 'loading' && (
@@ -68,7 +68,7 @@ export const VerifyAccount: React.FC<VerifyAccountProps> = ({ token, onFinished 
 
           {status === 'success' && (
             <>
-              <div className="p-4 bg-emerald-50 rounded-full animate-in zoom-in duration-300">
+              <div className="p-4 bg-emerald-50 rounded-full animate-in fade-in zoom-in-95 duration-300">
                 <CheckCircle2 size={48} className="text-emerald-500" />
               </div>
               <div className="space-y-2">

@@ -24,7 +24,7 @@ export const OrgShifts: React.FC<Props> = ({
   const getAssignedCount = (shiftId: string) => employees.filter(e => e.shiftId === shiftId).length;
 
   return (
-    <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
+    <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-300">
       {/* Shifts Section */}
       <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
         <div className="p-6 bg-primary text-white flex justify-between items-center">

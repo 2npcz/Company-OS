@@ -56,7 +56,7 @@ const AdminLeaveFlow: React.FC<Props> = ({ requests, onRefresh }) => {
 
       {showVerify && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden animate-in zoom-in">
+          <div className="bg-white rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95">
             <div className="p-8 bg-primary text-white flex justify-between items-center">
               <div className="flex items-center gap-3"><ShieldCheck size={20}/><h3 className="text-xl font-semibold uppercase tracking-tight">Final Verification</h3></div>
               <button onClick={() => setShowVerify(null)}><X size={28} /></button>

@@ -271,7 +271,7 @@ const AttendanceLogs: React.FC<AttendanceLogsProps> = ({ user, viewMode = 'MY', 
   }, [logs, searchTerm, employeeFilter, deptFilter, sortOrder, isAuditMode, employees]);
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500 pb-20">
+    <div className="space-y-8 animate-in fade-in duration-300 pb-20">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -489,7 +489,7 @@ const AttendanceLogs: React.FC<AttendanceLogsProps> = ({ user, viewMode = 'MY', 
       {/* Log Detail & Admin Edit Modal */}
       {selectedLog && (
         <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] rounded-2xl w-full max-w-2xl shadow-xl overflow-hidden border border-slate-100 dark:border-slate-800 animate-in zoom-in duration-300">
+          <div className="bg-white dark:bg-[#0f172a] rounded-2xl w-full max-w-2xl shadow-xl overflow-hidden border border-slate-100 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-300">
             <div className="bg-primary p-8 flex justify-between items-center text-white">
               <div className="space-y-1">
                 <h3 className="text-xl font-semibold uppercase tracking-tight">
@@ -674,7 +674,7 @@ const AttendanceLogs: React.FC<AttendanceLogsProps> = ({ user, viewMode = 'MY', 
       {/* Manual Absent Modal */}
       {showAbsentModal && (
         <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] rounded-xl w-full max-w-md shadow-xl overflow-hidden border border-slate-100 dark:border-slate-800 animate-in zoom-in">
+          <div className="bg-white dark:bg-[#0f172a] rounded-xl w-full max-w-md shadow-xl overflow-hidden border border-slate-100 dark:border-slate-800 animate-in fade-in zoom-in-95">
              <div className="p-6 bg-slate-900 dark:bg-slate-950 text-white flex justify-between items-center border-b border-transparent dark:border-slate-800">
                <h3 className="text-sm font-semibold uppercase tracking-widest">Manual Absent Entry</h3>
                <button onClick={() => setShowAbsentModal(false)}><X size={20}/></button>

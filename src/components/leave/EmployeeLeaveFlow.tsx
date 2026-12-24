@@ -213,7 +213,7 @@ const EmployeeLeaveFlow: React.FC<Props> = ({ user, balance, history, onRefresh,
 
       {showForm && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden animate-in zoom-in">
+          <div className="bg-white rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95">
             <div className="p-8 bg-primary text-white flex justify-between items-center">
               <h3 className="text-xl font-semibold uppercase tracking-tight">Submit Leave</h3>
               <button onClick={() => setShowForm(false)}><X size={28} /></button>

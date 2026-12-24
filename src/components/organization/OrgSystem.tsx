@@ -136,7 +136,7 @@ export const OrgSystem: React.FC<Props> = ({ config, onSave }) => {
   return (
     <div className="space-y-8">
       {/* Organization Identity Section */}
-      <div className="bg-white p-10 rounded-xl border border-slate-100 shadow-sm space-y-8 animate-in slide-in-from-bottom-8 duration-500">
+      <div className="bg-white p-10 rounded-xl border border-slate-100 shadow-sm space-y-8 animate-in slide-in-from-bottom-8 duration-300">
          <div className="flex items-center justify-between">
            <h3 className="text-xl font-semibold text-slate-900 flex items-center gap-3"><Building2 size={24} className="text-primary" /> Organization Identity</h3>
            <button
@@ -249,7 +249,7 @@ export const OrgSystem: React.FC<Props> = ({ config, onSave }) => {
       </div>
 
       {/* System Configuration Section */}
-      <div className="bg-white p-10 rounded-xl border border-slate-100 shadow-sm space-y-8 animate-in slide-in-from-bottom-8 duration-500">
+      <div className="bg-white p-10 rounded-xl border border-slate-100 shadow-sm space-y-8 animate-in slide-in-from-bottom-8 duration-300">
          <h3 className="text-xl font-semibold text-slate-900 flex items-center gap-3"><Globe size={24} className="text-primary" /> System Configuration</h3>
          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-1">
@@ -289,7 +289,7 @@ export const OrgSystem: React.FC<Props> = ({ config, onSave }) => {
       </div>
 
       {/* Duty Type Labels Section */}
-      <div className="bg-white p-10 rounded-xl border border-slate-100 shadow-sm space-y-8 animate-in slide-in-from-bottom-8 duration-500">
+      <div className="bg-white p-10 rounded-xl border border-slate-100 shadow-sm space-y-8 animate-in slide-in-from-bottom-8 duration-300">
          <h3 className="text-xl font-semibold text-slate-900 flex items-center gap-3"><Tag size={24} className="text-primary" /> Duty Type Labels</h3>
          <p className="text-xs text-slate-400 -mt-4">Customize the display names for your two duty types. Internal values remain unchanged.</p>
          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

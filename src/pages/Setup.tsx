@@ -41,7 +41,7 @@ const Setup: React.FC<SetupProps> = ({ onComplete }) => {
     <div className="min-h-screen flex items-center justify-center p-6 bg-slate-950 overflow-hidden relative">
       <div className="absolute top-[-10%] left-[-10%] w-1/2 h-1/2 bg-primary-light blur-[120px] rounded-full opacity-20"></div>
       
-      <div className="w-full max-w-xl animate-in fade-in zoom-in duration-500 relative z-10">
+      <div className="w-full max-w-xl animate-in fade-in zoom-in-95 duration-300 relative z-10">
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
           <div className="bg-primary p-10 text-white text-center">
             <div className="inline-flex items-center justify-center p-4 bg-white/20 rounded-3xl mb-6 shadow-xl backdrop-blur-md">

@@ -214,7 +214,7 @@ const Settings: React.FC<SettingsProps> = ({ user, onBack }) => {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500 pb-4">
+    <div className="space-y-8 animate-in fade-in duration-300 pb-4">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           {onBack && <button onClick={onBack} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all text-slate-600 dark:text-slate-300"><ArrowLeft size={20} /></button>}

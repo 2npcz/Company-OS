@@ -89,7 +89,7 @@ const ManagerialLeaveModule: React.FC<Props> = ({ user, requests, onRefresh, rol
 
       {showReview && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden animate-in zoom-in">
+          <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in-95">
             <div className="p-8 bg-primary text-white flex justify-between items-center">
               <div className="flex items-center gap-3"><UserCheck size={20}/><h3 className="text-lg font-semibold uppercase tracking-tight">Evaluate Request</h3></div>
               <button onClick={() => setShowReview(null)}><X size={24} /></button>

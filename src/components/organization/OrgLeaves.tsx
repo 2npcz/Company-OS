@@ -30,7 +30,7 @@ export const OrgLeaves: React.FC<Props> = ({ policy, employees, onUpdatePolicy, 
   };
 
   return (
-    <div className="space-y-8 animate-in slide-in-from-bottom-8 duration-500">
+    <div className="space-y-8 animate-in slide-in-from-bottom-8 duration-300">
        <div className="bg-white rounded-[3rem] border border-slate-100 shadow-sm overflow-hidden flex flex-col">
            <div className="p-8 bg-primary text-white flex items-center justify-between"><div className="flex items-center gap-4"><div className="p-3 bg-white/10 rounded-2xl"><ShieldCheck size={24}/></div><div><h3 className="text-xl font-semibold uppercase tracking-tight">Global Defaults</h3></div></div></div>
            <div className="p-8 space-y-6 flex-1">

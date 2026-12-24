@@ -237,7 +237,7 @@ const Organization: React.FC<OrganizationProps> = ({ initialTab }) => {
   if (isLoading) return <div className="flex flex-col items-center justify-center h-64 text-slate-400"><Loader2 className="w-8 h-8 text-primary animate-spin mb-4" /><p className="text-xs font-semibold uppercase tracking-widest">Initialising Organization Data...</p></div>;
 
   return (
-    <div className="space-y-6 md:space-y-8 animate-in fade-in duration-500 overflow-x-hidden">
+    <div className="space-y-6 md:space-y-8 animate-in fade-in duration-300 overflow-x-hidden">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <div>
@@ -387,7 +387,7 @@ const Organization: React.FC<OrganizationProps> = ({ initialTab }) => {
       {/* Shared Modal Logic */}
       {showModal && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
-          <div className={`bg-white rounded-xl w-full shadow-2xl overflow-hidden animate-in zoom-in ${modalType === 'TEAM' || modalType === 'LOCATION' || modalType === 'OVERRIDE' || modalType === 'SHIFT' || modalType === 'SHIFT_OVERRIDE' ? 'max-w-xl' : 'max-w-md'}`}>
+          <div className={`bg-white rounded-xl w-full shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 ${modalType === 'TEAM' || modalType === 'LOCATION' || modalType === 'OVERRIDE' || modalType === 'SHIFT' || modalType === 'SHIFT_OVERRIDE' ? 'max-w-xl' : 'max-w-md'}`}>
             <div className="bg-primary p-6 flex justify-between items-center text-white">
                <h3 className="text-sm font-semibold uppercase tracking-widest">{modalType} Configuration</h3>
                <button onClick={() => setShowModal(false)}><X size={24} /></button>

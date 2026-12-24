@@ -76,7 +76,7 @@ const Announcements: React.FC<Props> = ({ user }) => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-500 pb-20">
+    <div className="space-y-6 animate-in fade-in duration-300 pb-20">
       {/* Subscription Warning */}
       {!canWrite && (
         <div className="flex items-center gap-2 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
