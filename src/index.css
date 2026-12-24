@@ -1,10 +1,11 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Consistent motion defaults: ease-out entry, 240ms default unless overridden by duration-* */
-@layer utilities {
+/* Consistent motion defaults: ease-out entry, 240ms fallback when no duration-* utility is set.
+   Placed in @layer base so @layer utilities (duration-200 / duration-300) cleanly override it. */
+@layer base {
   .animate-in {
-    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    --tw-ease: cubic-bezier(0, 0, 0.2, 1);
     --tw-duration: 240ms;
   }
 }
