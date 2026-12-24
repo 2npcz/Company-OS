@@ -23,18 +23,20 @@ import RegisterOrganization from './pages/RegisterOrganization';
 import { VerifyAccount } from './pages/VerifyAccount';
 import { ResetPassword } from './pages/ResetPassword';
 import { SuspendedPage } from './components/subscription';
-import BlogPage from './pages/BlogPage';
-import BlogPostPage from './pages/BlogPostPage';
-import TutorialsPage from './pages/TutorialsPage';
-import TutorialPage from './pages/TutorialPage';
-import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
-import TermsOfServicePage from './pages/TermsOfServicePage';
-import NotFoundPage from './pages/NotFoundPage';
-import FeaturesPage from './pages/FeaturesPage';
-import FeatureDetailPage from './pages/FeatureDetailPage';
-import ChangelogPage from './pages/ChangelogPage';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
+
+// Lazy: secondary public pages (keeps initial login/app boot fast)
+const BlogPage = lazyWithReload(() => import('./pages/BlogPage'));
+const BlogPostPage = lazyWithReload(() => import('./pages/BlogPostPage'));
+const TutorialsPage = lazyWithReload(() => import('./pages/TutorialsPage'));
+const TutorialPage = lazyWithReload(() => import('./pages/TutorialPage'));
+const PrivacyPolicyPage = lazyWithReload(() => import('./pages/PrivacyPolicyPage'));
+const TermsOfServicePage = lazyWithReload(() => import('./pages/TermsOfServicePage'));
+const NotFoundPage = lazyWithReload(() => import('./pages/NotFoundPage'));
+const FeaturesPage = lazyWithReload(() => import('./pages/FeaturesPage'));
+const FeatureDetailPage = lazyWithReload(() => import('./pages/FeatureDetailPage'));
+const ChangelogPage = lazyWithReload(() => import('./pages/ChangelogPage'));
+const AboutPage = lazyWithReload(() => import('./pages/AboutPage'));
+const ContactPage = lazyWithReload(() => import('./pages/ContactPage'));
 
 // Lazy: authenticated pages loaded on demand after login.
 // lazyWithReload auto-recovers from stale chunk hashes after a deploy
@@ -477,50 +479,56 @@ const AppContent: React.FC = () => {
     return <Setup onComplete={() => setConfigured(true)} />;
   }
 
+  const publicFallback = (
+    <div className="h-screen w-full flex items-center justify-center bg-slate-50 dark:bg-[#070b14]">
+      <Loader2 className="animate-spin text-primary" size={32} />
+    </div>
+  );
+
   // Priority 0a: Public Policy Pages (accessible regardless of auth, clean URLs)
   if (policyRoute === 'privacy') {
-    return <PrivacyPolicyPage onBack={() => { navigateTo('/'); }} />;
+    return <Suspense fallback={publicFallback}><PrivacyPolicyPage onBack={() => { navigateTo('/'); }} /></Suspense>;
   }
   if (policyRoute === 'terms') {
-    return <TermsOfServicePage onBack={() => { navigateTo('/'); }} />;
+    return <Suspense fallback={publicFallback}><TermsOfServicePage onBack={() => { navigateTo('/'); }} /></Suspense>;
   }
   // Priority 0b: Public Features pages (accessible regardless of auth)
   if (featuresRoute) {
     if (featuresRoute.type === 'detail' && featuresRoute.slug) {
-      return <FeatureDetailPage slug={featuresRoute.slug} onBack={() => { navigateTo('/features'); }} onRegisterClick={() => { navigateTo('/'); setShowLanding(false); setShowRegister(true); }} />;
+      return <Suspense fallback={publicFallback}><FeatureDetailPage slug={featuresRoute.slug} onBack={() => { navigateTo('/features'); }} onRegisterClick={() => { navigateTo('/'); setShowLanding(false); setShowRegister(true); }} /></Suspense>;
     }
-    return <FeaturesPage onBack={() => { navigateTo('/'); }} onRegisterClick={() => { navigateTo('/'); setShowLanding(false); setShowRegister(true); }} />;
+    return <Suspense fallback={publicFallback}><FeaturesPage onBack={() => { navigateTo('/'); }} onRegisterClick={() => { navigateTo('/'); setShowLanding(false); setShowRegister(true); }} /></Suspense>;
   }
 
   // Priority 0c: Public Changelog (accessible regardless of auth)
   if (changelogRoute) {
-    return <ChangelogPage onBack={() => { navigateTo('/'); }} />;
+    return <Suspense fallback={publicFallback}><ChangelogPage onBack={() => { navigateTo('/'); }} /></Suspense>;
   }
 
   // Priority 0c2: Public About (accessible regardless of auth)
   if (aboutRoute) {
-    return <AboutPage onBack={() => { navigateTo('/'); }} onRegisterClick={() => { navigateTo('/'); setShowLanding(false); setShowRegister(true); }} />;
+    return <Suspense fallback={publicFallback}><AboutPage onBack={() => { navigateTo('/'); }} onRegisterClick={() => { navigateTo('/'); setShowLanding(false); setShowRegister(true); }} /></Suspense>;
   }
 
   // Priority 0c3: Public Contact (accessible regardless of auth)
   if (contactRoute) {
-    return <ContactPage onBack={() => { navigateTo('/'); }} onRegisterClick={() => { navigateTo('/'); setShowLanding(false); setShowRegister(true); }} />;
+    return <Suspense fallback={publicFallback}><ContactPage onBack={() => { navigateTo('/'); }} onRegisterClick={() => { navigateTo('/'); setShowLanding(false); setShowRegister(true); }} /></Suspense>;
   }
 
   // Priority 0d: Public Tutorials (accessible regardless of auth)
   if (tutorialRoute) {
     if (tutorialRoute.type === 'single' && tutorialRoute.slug) {
-      return <TutorialPage slug={tutorialRoute.slug} onBack={() => { navigateTo('/how-to-use'); }} />;
+      return <Suspense fallback={publicFallback}><TutorialPage slug={tutorialRoute.slug} onBack={() => { navigateTo('/how-to-use'); }} /></Suspense>;
     }
-    return <TutorialsPage onBack={() => { navigateTo('/'); }} onRegisterClick={() => { navigateTo('/'); setShowLanding(false); setShowRegister(true); }} />;
+    return <Suspense fallback={publicFallback}><TutorialsPage onBack={() => { navigateTo('/'); }} onRegisterClick={() => { navigateTo('/'); setShowLanding(false); setShowRegister(true); }} /></Suspense>;
   }
 
   // Priority 0: Public Blog (accessible regardless of auth)
   if (blogRoute) {
     if (blogRoute.type === 'post' && blogRoute.slug) {
-      return <BlogPostPage slug={blogRoute.slug} onBack={() => { navigateTo('/blog'); }} />;
+      return <Suspense fallback={publicFallback}><BlogPostPage slug={blogRoute.slug} onBack={() => { navigateTo('/blog'); }} /></Suspense>;
     }
-    return <BlogPage onBack={() => { navigateTo('/'); }} onRegisterClick={() => { navigateTo('/'); setShowLanding(false); setShowRegister(true); }} />;
+    return <Suspense fallback={publicFallback}><BlogPage onBack={() => { navigateTo('/'); }} onRegisterClick={() => { navigateTo('/'); setShowLanding(false); setShowRegister(true); }} /></Suspense>;
   }
 
   // Priority 1: Verification Flow (must come BEFORE 404 check)
@@ -535,7 +543,7 @@ const AppContent: React.FC = () => {
 
   // 404: Unknown clean URL path (after all valid routes are checked)
   if (is404) {
-    return <NotFoundPage onGoHome={() => { navigateTo('/'); }} />;
+    return <Suspense fallback={publicFallback}><NotFoundPage onGoHome={() => { navigateTo('/'); }} /></Suspense>;
   }
 
   if (isLoading) {
