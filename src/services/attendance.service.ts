@@ -9,6 +9,16 @@ import { ReconcileResult } from './workday/workdaySessionManager.types';
 import { convertToWebP } from '../utils/imageConvert';
 import { checkInSyncQueue, classifySyncError } from './attendance/syncQueue';
 import { CheckInSyncEntry } from './attendance/syncQueue.types';
+import { zonedHHMMToISO, isoToZonedHHMM } from '../utils/timezone';
+
+const resolveOrgTimeZone = async (): Promise<string | undefined> => {
+  try {
+    const cfg = await organizationService.getConfig();
+    return cfg?.timezone || undefined;
+  } catch {
+    return undefined;
+  }
+};
 
 const SELFIE_WEBP_QUALITY = 0.65;
 const SELFIE_MAX_DIMENSION = 720;
@@ -131,37 +141,11 @@ const notifyLineManagerOfLate = async (data: Attendance): Promise<void> => {
   });
 };
 
-// Combine YYYY-MM-DD date + HH:mm[:ss] time into ISO timestamp for timestamptz columns.
-// If value already looks like an ISO timestamp, pass through.
-// When `rolloverAfterHHMM` is supplied and the target time is earlier (overnight night shift),
-// advance the calendar date by 1 day.
-function hhmmToISO(hhmm: string | undefined, dateYMD?: string, rolloverAfterHHMM?: string): string | null {
-  if (!hhmm || hhmm === '-' || String(hhmm).trim() === '') return null;
-  if (/T\d{2}:\d{2}/.test(hhmm)) return hhmm; // already ISO
-  const now = new Date();
-  const baseDate = dateYMD || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  const parts = String(hhmm).split(':');
-  if (parts.length < 2) return null;
-  const h = parts[0].padStart(2, '0');
-  const m = parts[1].padStart(2, '0');
-  const s = (parts[2] || '00').padStart(2, '0');
-  let iso = new Date(`${baseDate}T${h}:${m}:${s}`);
-  if (isNaN(iso.getTime())) return null;
-  if (rolloverAfterHHMM) {
-    const afterNorm = rolloverAfterHHMM.slice(0, 5);
-    const currNorm = `${h}:${m}`;
-    if (/^\d{2}:\d{2}$/.test(afterNorm) && currNorm < afterNorm) {
-      iso.setDate(iso.getDate() + 1);
-    }
-  }
-  return iso.toISOString();
-}
-
-const buildAttendancePayload = (data: Attendance, orgId: string | undefined): any => ({
+const buildAttendancePayload = (data: Attendance, orgId: string | undefined, timeZone?: string): any => ({
   employee_id: data.employeeId.trim(),
   employee_name: data.employeeName,
   date: data.date,
-  check_in: hhmmToISO(data.checkIn, data.date),
+  check_in: zonedHHMMToISO(data.checkIn, data.date, timeZone),
   status: data.status,
   remarks: data.remarks || '',
   location: data.location?.address || '',
@@ -171,24 +155,13 @@ const buildAttendancePayload = (data: Attendance, orgId: string | undefined): an
   organization_id: orgId,
 });
 
-// Supabase stores check_in/check_out as timestamptz (full ISO string).
-// The rest of the app expects HH:mm. Convert only when the value looks like
-// an ISO timestamp; leave bare HH:mm strings (legacy data) unchanged.
-function isoToHHMM(val: string | null | undefined): string {
-  if (!val) return '';
-  if (/^\d{2}:\d{2}/.test(val)) return val.slice(0, 5); // already HH:mm
-  const d = new Date(val);
-  if (isNaN(d.getTime())) return val;
-  return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-}
-
-const mapAttendance = (r: any): Attendance => ({
+const mapAttendance = (r: any, timeZone?: string): Attendance => ({
   id: r.id,
   employeeId: r.employee_id ? r.employee_id.toString().trim() : '',
   employeeName: r.employee_name,
   date: r.date,
-  checkIn: isoToHHMM(r.check_in),
-  checkOut: isoToHHMM(r.check_out),
+  checkIn: isoToZonedHHMM(r.check_in, timeZone),
+  checkOut: isoToZonedHHMM(r.check_out, timeZone),
   status: r.status as any,
   location: {
     lat: Number(r.latitude) || 0,
@@ -250,7 +223,8 @@ export const attendanceService = {
           if (data.length < PAGE_SIZE) break; // last page
         }
 
-        const result = allData.map(mapAttendance);
+        const orgTimeZone = await resolveOrgTimeZone();
+        const result = allData.map((r) => mapAttendance(r, orgTimeZone));
 
         // Resolve signed URLs for selfies (private bucket — public URLs return 403).
         // Skip when caller only needs counts/metadata (e.g. dashboard stats).
@@ -320,8 +294,9 @@ export const attendanceService = {
   async saveAttendance(data: Attendance) {
     if (!isSupabaseConfigured()) return;
     const orgId = apiClient.getOrganizationId();
+    const orgTimeZone = await resolveOrgTimeZone();
 
-    const payload = buildAttendancePayload(data, orgId ?? undefined);
+    const payload = buildAttendancePayload(data, orgId ?? undefined, orgTimeZone);
     let createdId: string;
     try {
       const { data: created, error } = await supabase
@@ -366,6 +341,7 @@ export const attendanceService = {
   async drainCheckInQueue(): Promise<void> {
     if (!isSupabaseConfigured()) return;
     const orgId = apiClient.getOrganizationId();
+    const orgTimeZone = await resolveOrgTimeZone();
     const MAX_DRAIN_PER_TICK = 10;
     let drained = 0;
 
@@ -375,7 +351,7 @@ export const attendanceService = {
 
       try {
         const effectiveOrgId = entry.payload.organizationId || orgId;
-        const pbPayload = buildAttendancePayload(entry.payload as Attendance, effectiveOrgId ?? undefined);
+        const pbPayload = buildAttendancePayload(entry.payload as Attendance, effectiveOrgId ?? undefined, orgTimeZone);
         const { data: created, error } = await supabase
           .from('attendance')
           .insert(pbPayload)
@@ -424,6 +400,7 @@ export const attendanceService = {
 
   async updateAttendance(id: string, data: Partial<Attendance>) {
     if (!isSupabaseConfigured()) return;
+    const orgTimeZone = await resolveOrgTimeZone();
     // Resolve target date & check-in time for overnight shift rollover.
     let targetDate = data.date;
     let checkInRef = data.checkIn;
@@ -434,12 +411,12 @@ export const attendanceService = {
         .eq('id', id.trim())
         .single();
       if (!targetDate) targetDate = existing?.date;
-      if (!checkInRef && existing?.check_in) checkInRef = isoToHHMM(existing.check_in);
+      if (!checkInRef && existing?.check_in) checkInRef = isoToZonedHHMM(existing.check_in, orgTimeZone);
     }
     const updates: any = {};
     if (data.date)     updates.date = data.date;
-    if (data.checkIn)  updates.check_in = hhmmToISO(data.checkIn, targetDate);
-    if (data.checkOut) updates.check_out = hhmmToISO(data.checkOut, targetDate, checkInRef);
+    if (data.checkIn)  updates.check_in = zonedHHMMToISO(data.checkIn, targetDate, orgTimeZone);
+    if (data.checkOut) updates.check_out = zonedHHMMToISO(data.checkOut, targetDate, orgTimeZone, checkInRef);
     if (data.remarks !== undefined) updates.remarks = data.remarks;
     if (data.status)   updates.status = data.status;
     const { data: updated, error } = await supabase

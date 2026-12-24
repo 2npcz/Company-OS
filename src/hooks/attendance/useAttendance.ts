@@ -3,12 +3,10 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { hrService } from '../../services/hrService';
 import { Attendance, AppConfig, Shift } from '../../types';
 import { useToast } from '../../context/ToastContext';
+import { formatDateYMDInTimeZone, isoToZonedHHMM } from '../../utils/timezone';
 
-const formatLocalYMD = (d: Date): string =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
-const formatHHMM = (d: Date): string =>
-  d.toLocaleTimeString('en-GB', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
+const formatHHMMInTZ = (d: Date, tz?: string): string =>
+  isoToZonedHHMM(d.toISOString(), tz);
 
 export const useAttendance = (user: any, onFinish?: () => void) => {
   const { showToast } = useToast();
@@ -43,15 +41,15 @@ export const useAttendance = (user: any, onFinish?: () => void) => {
       hrService.drainCheckInQueue?.().catch(() => { /* handled inside */ });
 
       const now = new Date();
-      const today = formatLocalYMD(now);
-      const yest = new Date(now);
-      yest.setDate(yest.getDate() - 1);
-      const yesterday = formatLocalYMD(yest);
       const [reconciled, config, shift] = await Promise.all([
         hrService.getActiveAttendanceWithReconciliation(user.id),
         hrService.getConfig(),
         hrService.resolveShiftForEmployee(user.id, user.shiftId),
       ]);
+      const orgTz = config?.timezone;
+      const today = formatDateYMDInTimeZone(now, orgTz);
+      const yest = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+      const yesterday = formatDateYMDInTimeZone(yest, orgTz);
 
       const { active, closedPast } = reconciled;
       const isNightShiftOpen =
@@ -106,8 +104,8 @@ export const useAttendance = (user: any, onFinish?: () => void) => {
     setStatus('loading');
     try {
       const now = new Date();
-      const punchTime = formatHHMM(now);
-      const today = formatLocalYMD(now);
+      const punchTime = formatHHMMInTZ(now, appConfig?.timezone);
+      const today = formatDateYMDInTimeZone(now, appConfig?.timezone);
 
       if (activeRecord && !activeRecord.checkOut) {
         // Clock Out

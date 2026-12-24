@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { calculateDuration, getDateRangeFromPreset } from '../utils/attendanceUtils';
 import { classifySyncError, createCheckInSyncQueue } from '../services/attendance/syncQueue';
+import { zonedHHMMToISO, isoToZonedHHMM, formatDateYMDInTimeZone } from '../utils/timezone';
 
 describe('QA Regression Tests', () => {
   describe('attendanceUtils night shift and local dates', () => {
@@ -81,6 +82,31 @@ describe('QA Regression Tests', () => {
       expect(q.pickNext(t0)).not.toBeNull();
       expect(q.pickNext(t0 + 6 * 60_000)).toBeNull();
       expect(q.list({ status: 'DEAD_LETTER' }).length).toBe(1);
+    });
+  });
+
+  describe('organization timezone helpers', () => {
+    it('converts Asia/Dhaka wall clock times accurately to UTC ISO and back', () => {
+      const iso = zonedHHMMToISO('09:30', '2026-12-24', 'Asia/Dhaka');
+      expect(iso).toBe('2026-12-24T03:30:00.000Z');
+      expect(isoToZonedHHMM(iso, 'Asia/Dhaka')).toBe('09:30');
+      expect(isoToZonedHHMM(iso, 'UTC')).toBe('03:30');
+    });
+
+    it('rolls over overnight night-shift check-out to next day in org timezone', () => {
+      const checkOutIso = zonedHHMMToISO('06:15', '2026-12-24', 'Asia/Dhaka', '22:00');
+      expect(checkOutIso).toBe('2026-12-25T00:15:00.000Z');
+      expect(isoToZonedHHMM(checkOutIso, 'Asia/Dhaka')).toBe('06:15');
+    });
+
+    it('formats YYYY-MM-DD in target org timezone across midnight UTC', () => {
+      const instant = new Date('2026-12-24T20:00:00.000Z'); // 02:00 AM next day in Dhaka
+      expect(formatDateYMDInTimeZone(instant, 'UTC')).toBe('2026-12-24');
+      expect(formatDateYMDInTimeZone(instant, 'Asia/Dhaka')).toBe('2026-12-25');
+    });
+
+    it('leaves legacy bare HH:mm strings untouched', () => {
+      expect(isoToZonedHHMM('08:45', 'Asia/Dhaka')).toBe('08:45');
     });
   });
 });
