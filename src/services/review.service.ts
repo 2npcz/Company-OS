@@ -161,17 +161,22 @@ export const reviewService = {
     if (data.activeCompetencies !== undefined) payload.active_competencies = data.activeCompetencies;
     if (data.isActive !== undefined)           payload.is_active = data.isActive;
     if (data.status !== undefined)             payload.status = data.status;
-    const { data: record, error } = await supabase
-      .from('review_cycles').update(payload).eq('id', id).select().single();
-    if (error) throw new Error('Failed to update review cycle');
+    const orgId = apiClient.getOrganizationId();
+    let query = supabase.from('review_cycles').update(payload).eq('id', id);
+    if (orgId) query = query.eq('organization_id', orgId);
+    const { data: record, error } = await query.select().single();
+    if (error || !record) throw new Error('Failed to update review cycle');
     apiClient.notify();
     return mapCycleRecord(record);
   },
 
   async deleteReviewCycle(id: string): Promise<void> {
     if (!isSupabaseConfigured()) return;
-    const { error } = await supabase.from('review_cycles').delete().eq('id', id);
-    if (error) throw new Error('Failed to delete review cycle');
+    const orgId = apiClient.getOrganizationId();
+    let query = supabase.from('review_cycles').delete().eq('id', id);
+    if (orgId) query = query.eq('organization_id', orgId);
+    const { data: deleted, error } = await query.select('id');
+    if (error || !deleted || deleted.length === 0) throw new Error('Failed to delete review cycle');
     apiClient.notify();
   },
 
@@ -262,8 +267,9 @@ export const reviewService = {
 
   async submitSelfAssessment(reviewId: string, selfRatings: CompetencyRating[]): Promise<void> {
     if (!isSupabaseConfigured()) return;
+    const orgId = apiClient.getOrganizationId();
     // Supabase uses jsonb — store as object, not stringified
-    const { error } = await supabase
+    let query = supabase
       .from('performance_reviews')
       .update({
         status: 'SELF_REVIEW_SUBMITTED',
@@ -271,13 +277,16 @@ export const reviewService = {
         self_ratings: selfRatings,
       })
       .eq('id', reviewId);
-    if (error) throw new Error('Failed to submit self-assessment');
+    if (orgId) query = query.eq('organization_id', orgId);
+    const { data: updated, error } = await query.select('id');
+    if (error || !updated || updated.length === 0) throw new Error('Failed to submit self-assessment');
     apiClient.notify();
   },
 
   async submitManagerReview(reviewId: string, managerRatings: CompetencyRating[]): Promise<void> {
     if (!isSupabaseConfigured()) return;
-    const { error } = await supabase
+    const orgId = apiClient.getOrganizationId();
+    let query = supabase
       .from('performance_reviews')
       .update({
         status: 'MANAGER_REVIEWED',
@@ -285,13 +294,16 @@ export const reviewService = {
         manager_ratings: managerRatings,
       })
       .eq('id', reviewId);
-    if (error) throw new Error('Failed to submit manager review');
+    if (orgId) query = query.eq('organization_id', orgId);
+    const { data: updated, error } = await query.select('id');
+    if (error || !updated || updated.length === 0) throw new Error('Failed to submit manager review');
     apiClient.notify();
   },
 
   async finalizeReview(reviewId: string, hrRemarks: string, overallRating: string, finalizedBy: string): Promise<void> {
     if (!isSupabaseConfigured()) return;
-    const { error } = await supabase
+    const orgId = apiClient.getOrganizationId();
+    let query = supabase
       .from('performance_reviews')
       .update({
         status: 'COMPLETED',
@@ -301,14 +313,19 @@ export const reviewService = {
         finalized_by: finalizedBy,
       })
       .eq('id', reviewId);
-    if (error) throw new Error('Failed to finalize review');
+    if (orgId) query = query.eq('organization_id', orgId);
+    const { data: updated, error } = await query.select('id');
+    if (error || !updated || updated.length === 0) throw new Error('Failed to finalize review');
     apiClient.notify();
   },
 
   async deleteReview(id: string): Promise<void> {
     if (!isSupabaseConfigured()) return;
-    const { error } = await supabase.from('performance_reviews').delete().eq('id', id);
-    if (error) throw new Error('Failed to delete performance review');
+    const orgId = apiClient.getOrganizationId();
+    let query = supabase.from('performance_reviews').delete().eq('id', id);
+    if (orgId) query = query.eq('organization_id', orgId);
+    const { data: deleted, error } = await query.select('id');
+    if (error || !deleted || deleted.length === 0) throw new Error('Failed to delete performance review');
     apiClient.notify();
   },
 
@@ -318,8 +335,11 @@ export const reviewService = {
     if (data.lineManagerId !== undefined) payload.line_manager_id = data.lineManagerId;
     if (data.managerName !== undefined)   payload.manager_name = data.managerName;
     if (data.status !== undefined)        payload.status = data.status;
-    const { error } = await supabase.from('performance_reviews').update(payload).eq('id', id);
-    if (error) throw new Error('Failed to update performance review');
+    const orgId = apiClient.getOrganizationId();
+    let query = supabase.from('performance_reviews').update(payload).eq('id', id);
+    if (orgId) query = query.eq('organization_id', orgId);
+    const { data: updated, error } = await query.select('id');
+    if (error || !updated || updated.length === 0) throw new Error('Failed to update performance review');
     apiClient.notify();
   },
 
@@ -377,8 +397,8 @@ export const reviewService = {
         .select('type, total_days')
         .eq('employee_id', employeeId.trim())
         .eq('status', 'APPROVED')
-        .gte('start_date', startDate)
-        .lte('end_date', endDate);
+        .lte('start_date', endDate)
+        .gte('end_date', startDate);
       if (error) throw error;
       (data ?? []).forEach(r => {
         const days = r.total_days || 0;
