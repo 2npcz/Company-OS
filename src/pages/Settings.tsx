@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   User, ArrowLeft, Save, RefreshCw, Mail, UserCheck, Hash, Lock, Key, Eye, EyeOff,
-  Send, Loader2, CheckCircle, AlertCircle, MessageSquare, Clock, Users, Camera, Upload
+  Send, Loader2, CheckCircle, AlertCircle, MessageSquare, Clock, Users, Camera
 } from 'lucide-react';
 import { hrService } from '../services/hrService';
 import { User as UserType, Employee, Shift } from '../types';

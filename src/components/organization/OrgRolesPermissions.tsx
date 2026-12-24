@@ -3,14 +3,7 @@ import {
   Shield,
   Lock,
   Plus,
-  Check,
-  CheckCircle2,
-  X,
-  AlertCircle,
   Loader2,
-  Key,
-  Layers,
-  Search,
 } from 'lucide-react';
 import { RoleEntity, Permission } from '../../types';
 import { roleService } from '../../services/role.service';
@@ -29,7 +22,6 @@ export const OrgRolesPermissions: React.FC<OrgRolesPermissionsProps> = ({ canWri
 
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
 
   // New Role Modal
   const [showRoleModal, setShowRoleModal] = useState(false);

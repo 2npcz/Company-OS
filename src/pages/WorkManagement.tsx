@@ -36,7 +36,6 @@ interface Props {
 export const WorkManagement: React.FC<Props> = ({
   user,
   initialTab = 'KANBAN',
-  onNavigate,
 }) => {
   const [activeTab, setActiveTab] = useState<'KANBAN' | 'LIST' | 'PROJECTS' | 'WORKLOAD'>(initialTab);
   const [loading, setLoading] = useState(true);
@@ -118,11 +117,11 @@ export const WorkManagement: React.FC<Props> = ({
     setIsProjectModalOpen(true);
   };
 
-  const handleViewProjectTasks = (projectId: string) => {
+  const handleViewProjectTasks = (_projectId: string) => {
     setActiveTab('KANBAN');
   };
 
-  const handleSelectEmployeeTasks = (employeeId: string) => {
+  const handleSelectEmployeeTasks = (_employeeId: string) => {
     setActiveTab('KANBAN');
   };
 

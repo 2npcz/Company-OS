@@ -4,15 +4,9 @@ import {
   Search,
   Folder,
   Calendar,
-  CheckCircle2,
-  Clock,
   User,
-  MoreVertical,
   Edit3,
   Trash2,
-  DollarSign,
-  Users,
-  AlertTriangle,
 } from 'lucide-react';
 import { Project, ProjectStatus, ProjectPriority } from '../../types';
 import { workService } from '../../services/work.service';

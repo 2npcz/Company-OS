@@ -1,6 +1,6 @@
 import { supabase, isSupabaseConfigured } from './supabase';
 import { apiClient, resolveOrgId } from './api.client';
-import { RoleEntity, Permission, RolePermission } from '../types';
+import { RoleEntity, Permission } from '../types';
 
 let cachedRoles: RoleEntity[] | null = null;
 let cachedPermissions: Permission[] | null = null;

@@ -2,14 +2,12 @@ import React, { useState, useEffect } from 'react';
 import {
   UserCheck,
   RefreshCw,
-  Mail,
   ShieldCheck,
   CheckCircle2,
   AlertCircle,
   Clock,
   Info,
   Loader2,
-  UserX,
 } from 'lucide-react';
 import { verificationService } from '../../services/verification.service';
 

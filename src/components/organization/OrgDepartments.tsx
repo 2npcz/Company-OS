@@ -7,11 +7,7 @@ import {
   Plus,
   Edit3,
   Trash2,
-  ChevronRight,
   Loader2,
-  Layers,
-  ArrowRight,
-  Shield,
   Briefcase,
   Search,
 } from 'lucide-react';

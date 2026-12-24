@@ -432,7 +432,7 @@ export const CompanyCalendar: React.FC<Props> = ({ user, onNavigate }) => {
           onClose={() => setSelectedItem(null)}
           onEdit={eventId => handleOpenEditEvent(eventId)}
           onDeleted={() => loadData(true)}
-          onNavigateToTask={taskId => {
+          onNavigateToTask={_taskId => {
             setSelectedItem(null);
             if (onNavigate) onNavigate('tasks');
           }}

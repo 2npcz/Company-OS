@@ -1,13 +1,9 @@
 import React, { useState } from 'react';
 import {
-  Users,
   Search,
-  AlertTriangle,
   Clock,
   CheckCircle2,
   TrendingUp,
-  AlertCircle,
-  Briefcase,
   ExternalLink,
 } from 'lucide-react';
 import { TaskWorkloadSummary } from '../../types';

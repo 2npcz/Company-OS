@@ -1,15 +1,10 @@
 import React, { useState } from 'react';
 import {
   Search,
-  Filter,
   Calendar,
-  Clock,
   User,
   Folder,
-  AlertTriangle,
   ArrowUpDown,
-  MoreVertical,
-  CheckCircle2,
   Trash2,
   Edit3,
 } from 'lucide-react';
@@ -60,7 +55,7 @@ export const WorkListView: React.FC<Props> = ({
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedStatus, setSelectedStatus] = useState<string>('');
-  const [selectedPriority, setSelectedPriority] = useState<string>('');
+  const [selectedPriority] = useState<string>('');
   const [selectedProjectId, setSelectedProjectId] = useState<string>('');
   const [selectedAssigneeId, setSelectedAssigneeId] = useState<string>('');
   const [sortBy, setSortBy] = useState<'due_date' | 'priority' | 'progress' | 'title'>('due_date');

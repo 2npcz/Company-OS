@@ -20,7 +20,6 @@ import { sessionManager } from './services/session/sessionManager';
 import Login from './pages/Login';
 import Setup from './pages/Setup';
 import RegisterOrganization from './pages/RegisterOrganization';
-import LandingPage from './pages/LandingPage';
 import { VerifyAccount } from './pages/VerifyAccount';
 import { ResetPassword } from './pages/ResetPassword';
 import { SuspendedPage } from './components/subscription';
@@ -112,7 +111,7 @@ const AppContent: React.FC = () => {
   const [navParams, setNavParams] = useState<any>(null);
 
   // Public Pages State
-  const [showLanding, setShowLanding] = useState(false);
+  const [, setShowLanding] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
   const [verificationToken, setVerificationToken] = useState<string | null>(null);
   const [showPasswordReset, setShowPasswordReset] = useState(false);

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { workService } from '../services/work.service';
-import { getCurrentRoute, navigateToRoute } from '../utils/deeplink';
+import { getCurrentRoute } from '../utils/deeplink';
 import { TaskStatus, ProjectStatus } from '../types';
 
 describe('Work Management — Phase 3', () => {

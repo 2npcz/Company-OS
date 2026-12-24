@@ -9,14 +9,9 @@ import {
   Trash2,
   Loader2,
   Search,
-  CheckCircle2,
-  ChevronRight,
   Sparkles,
   BookOpen,
   Sliders,
-  Layers,
-  Star,
-  ExternalLink,
 } from 'lucide-react';
 import {
   JobRole,
