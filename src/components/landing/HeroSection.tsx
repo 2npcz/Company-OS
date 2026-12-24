@@ -171,7 +171,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onLoginClick, onRegisterClick
       </div>
       {/* Install Guide Modal */}
       {showInstallGuide && (
-        <div className="fixed inset-0 z-[60] bg-dl-ink/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-[110] bg-dl-ink/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4 animate-in fade-in duration-200">
           <div className="bg-dl-surface w-full max-w-sm rounded-dl-lg p-6 shadow-dl-2 animate-in slide-in-from-bottom-10 border border-dl-hair">
             <div className="flex justify-between items-center mb-5">
               <h3 className="font-dl-display text-dl-sm font-semibold text-dl-ink flex items-center gap-2">

@@ -1047,7 +1047,7 @@ export const OrgJobArchitecture: React.FC<OrgJobArchitectureProps> = ({ canWrite
       {/* MODAL: JOB ROLE FORM */}
       {/* ========================================================================= */}
       {modalType === 'ROLE' && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[110] bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 animate-in zoom-in-95 duration-200">
             <h3 className="text-lg font-bold text-slate-900 mb-4">
               {roleForm.id ? 'Edit Job Role' : 'Create Job Role'}
@@ -1180,7 +1180,7 @@ export const OrgJobArchitecture: React.FC<OrgJobArchitectureProps> = ({ canWrite
       {/* MODAL: JOB DESCRIPTION VERSION FORM */}
       {/* ========================================================================= */}
       {modalType === 'JD' && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[110] bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto animate-in zoom-in-95 duration-200">
             <h3 className="text-lg font-bold text-slate-900 mb-1">
               Author Job Description Version
@@ -1347,7 +1347,7 @@ export const OrgJobArchitecture: React.FC<OrgJobArchitectureProps> = ({ canWrite
       {/* MODAL: SKILL FORM */}
       {/* ========================================================================= */}
       {modalType === 'SKILL' && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[110] bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 animate-in zoom-in-95 duration-200">
             <h3 className="text-lg font-bold text-slate-900 mb-4">
               {skillForm.id ? 'Edit Skill' : 'Add Skill to Catalog'}
@@ -1423,7 +1423,7 @@ export const OrgJobArchitecture: React.FC<OrgJobArchitectureProps> = ({ canWrite
       {/* MODAL: COMPETENCY FORM */}
       {/* ========================================================================= */}
       {modalType === 'COMPETENCY' && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[110] bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 animate-in zoom-in-95 duration-200">
             <h3 className="text-lg font-bold text-slate-900 mb-4">
               {competencyForm.id ? 'Edit Competency' : 'Define Competency'}
@@ -1531,7 +1531,7 @@ export const OrgJobArchitecture: React.FC<OrgJobArchitectureProps> = ({ canWrite
       {/* MODAL: KPI FORM */}
       {/* ========================================================================= */}
       {modalType === 'KPI' && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[110] bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 animate-in zoom-in-95 duration-200">
             <h3 className="text-lg font-bold text-slate-900 mb-4">
               {kpiForm.id ? 'Edit KPI' : 'Define Key Performance Indicator'}
@@ -1652,7 +1652,7 @@ export const OrgJobArchitecture: React.FC<OrgJobArchitectureProps> = ({ canWrite
       {/* MODAL: ROLE REQUIREMENTS MAPPINGS (SKILLS & COMPETENCIES) */}
       {/* ========================================================================= */}
       {modalType === 'ROLE_MAPPINGS' && selectedRoleForReqs && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[110] bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto animate-in zoom-in-95 duration-200 space-y-6">
             <div>
               <h3 className="text-lg font-bold text-slate-900">

@@ -78,7 +78,7 @@ export const PushPermissionPrompt: React.FC<Props> = ({ userId, organizationId }
   };
 
   return (
-    <div className="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-auto md:right-6 md:w-96 z-[100] animate-in slide-in-from-bottom-4">
+    <div className="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-auto md:right-6 md:w-96 z-[85] animate-in slide-in-from-bottom-4 duration-300">
       <div className="bg-white border border-slate-200 rounded-2xl shadow-xl p-4 flex items-start gap-4">
         <div className="p-2.5 bg-primary/10 rounded-xl flex-shrink-0">
           {mode === 'ios-install' ? (

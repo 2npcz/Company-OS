@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { MapPin, RefreshCw, AlertTriangle, X, ChevronDown, ChevronUp } from 'lucide-react';
 
@@ -11,16 +11,31 @@ interface Props {
 }
 
 /** Step-by-step guides for enabling location on different platforms */
-const LocationHelpGuide: React.FC<{ onClose: () => void }> = ({ onClose }) => (
-  <div className="fixed inset-0 z-[10000] bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center animate-in fade-in duration-200" onClick={onClose}>
+const LocationHelpGuide: React.FC<{ onClose: () => void }> = ({ onClose }) => {
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
+  return (
+  <div
+    className="fixed inset-0 z-[120] bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center animate-in fade-in duration-200"
+    role="dialog"
+    aria-modal="true"
+    aria-label="How to Enable Location"
+    onClick={onClose}
+  >
     <div
-      className="bg-white rounded-t-3xl sm:rounded-3xl w-full sm:max-w-md max-h-[85vh] overflow-y-auto shadow-2xl animate-in slide-in-from-bottom-4 duration-300"
+      className="bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl w-full sm:max-w-md max-h-[85vh] overflow-y-auto shadow-2xl animate-in slide-in-from-bottom-4 duration-300"
       onClick={e => e.stopPropagation()}
     >
-      <div className="sticky top-0 bg-white rounded-t-3xl px-6 pt-5 pb-3 border-b border-slate-100 flex items-center justify-between">
-        <h3 className="text-sm font-bold text-slate-800">How to Enable Location</h3>
-        <button onClick={onClose} className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
-          <X size={14} className="text-slate-500" />
+      <div className="sticky top-0 bg-white dark:bg-slate-900 rounded-t-3xl px-6 pt-5 pb-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 className="text-sm font-bold text-slate-800 dark:text-white">How to Enable Location</h3>
+        <button onClick={onClose} aria-label="Close" className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+          <X size={14} className="text-slate-500 dark:text-slate-300" />
         </button>
       </div>
 
@@ -64,7 +79,8 @@ const LocationHelpGuide: React.FC<{ onClose: () => void }> = ({ onClose }) => (
       </div>
     </div>
   </div>
-);
+  );
+};
 
 export const LocationDisplay: React.FC<Props> = ({ location, isLocating, error, onRetry }) => {
   const [showHelp, setShowHelp] = useState(false);

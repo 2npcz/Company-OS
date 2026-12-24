@@ -547,7 +547,7 @@ const BulkEmailManager: React.FC<BulkEmailManagerProps> = ({ onMessage }) => {
 
       {/* Confirm send modal */}
       {confirmOpen && preview && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40">
+        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/40">
           <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-4">
             <div className="flex items-center gap-2 text-amber-700">
               <AlertTriangle size={20} />
@@ -583,7 +583,7 @@ const BulkEmailManager: React.FC<BulkEmailManagerProps> = ({ onMessage }) => {
 
       {/* Campaign detail modal */}
       {detailCampaign && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40">
+        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/40">
           <div className="bg-white rounded-2xl shadow-xl max-w-3xl w-full max-h-[80vh] flex flex-col">
             <div className="flex items-center justify-between p-5 border-b border-slate-100">
               <div>

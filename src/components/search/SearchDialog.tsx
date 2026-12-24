@@ -220,7 +220,7 @@ const SearchDialog: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] flex justify-center pt-[10vh] md:pt-[20vh] px-4"
+      className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] flex justify-center pt-[10vh] md:pt-[20vh] px-4"
       onClick={(e) => { if (e.target === e.currentTarget) setSearchOpen(false); }}
     >
       <div

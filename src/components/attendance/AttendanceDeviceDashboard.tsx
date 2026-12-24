@@ -852,7 +852,7 @@ export const AttendanceDeviceDashboard: React.FC<AttendanceDeviceDashboardProps>
       {/* MODAL: REGISTER / EDIT DEVICE */}
       {/* ========================================================================= */}
       {showDeviceModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[110] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white dark:bg-[#0f172a] rounded-2xl max-w-lg w-full p-6 md:p-8 shadow-2xl border border-slate-100 dark:border-slate-800 animate-in zoom-in-95 duration-200">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">
               {editingDevice ? 'Edit Terminal Configuration' : 'Register Attendance Terminal'}
@@ -979,7 +979,7 @@ export const AttendanceDeviceDashboard: React.FC<AttendanceDeviceDashboardProps>
       {/* MODAL: MAPPING FORM */}
       {/* ========================================================================= */}
       {showMappingModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[110] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white dark:bg-[#0f172a] rounded-2xl max-w-md w-full p-6 md:p-8 shadow-2xl border border-slate-100 dark:border-slate-800 animate-in zoom-in-95 duration-200">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Link Staff to Biometric PIN</h3>
 
@@ -1059,7 +1059,7 @@ export const AttendanceDeviceDashboard: React.FC<AttendanceDeviceDashboardProps>
       {/* MODAL: SIMULATE PUNCH (DEVELOPMENT & DEMO HELPER) */}
       {/* ========================================================================= */}
       {showSimulateModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[110] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white dark:bg-[#0f172a] rounded-2xl max-w-md w-full p-6 md:p-8 shadow-2xl border border-slate-100 dark:border-slate-800 animate-in zoom-in-95 duration-200">
             <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 mb-1">
               <Zap size={18} />

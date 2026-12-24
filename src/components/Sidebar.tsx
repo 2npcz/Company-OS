@@ -60,7 +60,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentPath, onNavigate, onLogout, ro
   const filteredItems = menuItems.filter(item => item.roles.includes(role));
 
   return (
-    <aside className="w-80 bg-white dark:bg-[#0b1220] h-screen flex flex-col border-r border-slate-100 dark:border-slate-800/80 shadow-sm relative z-50">
+    <aside className="w-80 bg-white dark:bg-[#0b1220] h-screen flex flex-col border-r border-slate-100 dark:border-slate-800/80 shadow-sm relative z-30">
       {/* Company Brand Header */}
       <div className="px-6 py-4 flex items-center gap-3 border-b border-slate-100/80 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/40">
         <div className="p-1.5 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700/60 shadow-xs flex-shrink-0">

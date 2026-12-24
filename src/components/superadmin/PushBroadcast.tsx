@@ -334,7 +334,7 @@ const PushBroadcast: React.FC<PushBroadcastProps> = ({ onMessage }) => {
 
       {/* Confirm modal */}
       {confirmOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/50 p-4">
           <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl">
             <div className="flex items-center gap-3 mb-4">
               <div className="p-2 bg-amber-100 rounded-xl">

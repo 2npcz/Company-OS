@@ -121,7 +121,7 @@ const Attendance: React.FC<AttendanceProps> = ({ user, autoStart, onFinish }) =>
   if (isLoading) return <div className="h-screen flex items-center justify-center bg-white"><Loader2 className="animate-spin text-blue-600" size={48} /></div>;
 
   return (
-    <div className="fixed inset-0 bg-[#fcfdfe] z-[9999] flex flex-col animate-in slide-in-from-bottom-6 duration-500 overflow-hidden">
+    <div className="fixed inset-0 bg-[#fcfdfe] z-[100] flex flex-col animate-in slide-in-from-bottom-6 duration-300 overflow-hidden">
 
       <AttendanceHeader
         currentTime={currentTime}

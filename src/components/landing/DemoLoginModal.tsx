@@ -203,7 +203,7 @@ const DemoLoginModal: React.FC<DemoLoginModalProps> = ({ isOpen, onClose, onOpen
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[110] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
       <div className="bg-white w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl shadow-xl animate-in slide-in-from-bottom-10 duration-300">
         {/* Header */}
         <div className="flex items-start justify-between p-5 pb-3">

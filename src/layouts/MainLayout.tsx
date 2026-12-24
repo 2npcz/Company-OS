@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Database, Menu, X, LayoutDashboard, Clock, CalendarDays, UserCircle, Sun, Moon } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
 import NotificationBell from '../components/notifications/NotificationBell';
@@ -17,6 +17,15 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, currentPath, onNaviga
   const { user, logout } = useAuth();
   const { darkMode, setDarkModePreference } = useTheme();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMobileMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isMobileMenuOpen]);
 
   const handleNavigate = (path: string) => {
     onNavigate(path);
@@ -45,7 +54,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, currentPath, onNaviga
       />
 
       {/* Sidebar */}
-      <div className={`fixed h-full z-[70] transition-transform duration-300 ease-in-out md:translate-x-0 ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+      <div className={`fixed h-full z-[70] md:z-30 transition-transform duration-300 ease-in-out md:translate-x-0 ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <Sidebar 
           currentPath={currentPath} 
           onNavigate={handleNavigate} 
@@ -58,7 +67,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, currentPath, onNaviga
       {/* Main Content Area */}
       <main className="flex-1 md:ml-80 flex flex-col min-h-screen max-w-full overflow-hidden">
         {/* Header */}
-        <header className="h-20 bg-white/95 dark:bg-[#0b1220]/95 backdrop-blur-md border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 px-4 sm:px-6 md:px-10 sticky top-0 z-40">
+        <header className="h-20 bg-white/95 dark:bg-[#0b1220]/95 backdrop-blur-md border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 px-4 sm:px-6 md:px-10 sticky top-0 z-50">
            <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -115,7 +124,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, currentPath, onNaviga
         </div>
 
         {/* Bottom Navigation (Mobile) */}
-        <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-[#0b1220]/95 backdrop-blur-2xl border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-around p-4 z-50 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-lg">
+        <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-[#0b1220]/95 backdrop-blur-2xl border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-around p-4 z-40 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-lg">
           <button 
             onClick={() => handleNavigate('dashboard')}
             className={`flex flex-col items-center gap-1 transition-all ${currentPath === 'dashboard' ? 'text-primary dark:text-cyan-400' : 'text-slate-400 dark:text-slate-500'}`}
