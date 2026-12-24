@@ -31,24 +31,23 @@ interface LoginProps {
   companyName?: string;
 }
 
-const BrandLogo: React.FC<{ companyName?: string }> = ({ companyName = 'EcoGlobal Trading BD' }) => (
-  <div className="flex flex-col items-center justify-center gap-5">
-    <div className="relative w-24 h-24 md:w-28 md:h-28">
-      <div className="absolute inset-0 bg-sky-500/20 blur-[40px] rounded-full -z-10 opacity-70"></div>
-      <div className="relative w-full h-full bg-white dark:bg-slate-800 rounded-[2rem] shadow-xl flex items-center justify-center p-3 border border-slate-100 dark:border-slate-700">
-        <img src="/img/logo.png" alt={companyName} className="w-full h-full object-contain" />
-      </div>
+const BrandLogo: React.FC<{ companyName?: string; subtitle?: string }> = ({
+  companyName = 'EcoGlobal Trading BD',
+  subtitle = 'Sign in to Company OS',
+}) => (
+  <div className="flex flex-col items-center text-center gap-3.5">
+    <div className="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex items-center justify-center p-1.5">
+      <img src="/img/logo.png" alt={companyName} className="w-full h-full object-contain" />
     </div>
-    <div className="text-center px-4">
-      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-800/60 mb-2">
-        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-400 uppercase tracking-widest">Internal Portal</span>
-      </div>
-      <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+    <div className="space-y-1">
+      <h1
+        className="text-[22px] font-semibold tracking-[-0.025em] text-slate-900 dark:text-slate-50 leading-tight"
+        style={{ fontFamily: 'var(--dl-font-display)' }}
+      >
         {companyName}
       </h1>
-      <p className="text-slate-400 font-bold text-[10px] uppercase tracking-[0.25em] mt-1">
-        Company OS · Operations & Personnel
+      <p className="text-[13px] font-normal text-slate-500 dark:text-slate-400">
+        {subtitle}
       </p>
     </div>
   </div>
@@ -367,335 +366,379 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess, onRegisterClick, onBackTo
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col bg-[#f8fafc] dark:bg-[#070b14] items-center justify-center p-4 relative overflow-hidden">
-      {/* Top Bar with Connection Indicator and Theme Toggle */}
-      <div className="fixed top-4 right-4 md:top-6 md:right-6 z-20 flex items-center gap-2.5">
-        <div className="hidden md:flex items-center gap-2 bg-white/80 dark:bg-slate-800/80 backdrop-blur-md px-4 py-2 rounded-full border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
-          <div className={`w-1.5 h-1.5 rounded-full ${isConfigured ? 'bg-emerald-500' : 'bg-rose-500'} animate-pulse`}></div>
-          <span className="text-[8px] font-semibold uppercase text-slate-500 dark:text-slate-300 tracking-[0.2em]">{isConfigured ? 'Node Connected' : 'No Connection'}</span>
-        </div>
+    <div
+      className="min-h-screen w-full flex flex-col bg-[#f7f8fa] dark:bg-[#070b14] items-center justify-center px-4 py-10 relative overflow-hidden"
+      style={{ fontFamily: 'var(--dl-font-body)' }}
+    >
+      {/* Subtle architectural dot field — masked softly toward the edges */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-60 dark:opacity-40"
+        style={{
+          backgroundImage: darkMode
+            ? 'radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px)'
+            : 'radial-gradient(rgba(15,23,42,0.08) 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
+          WebkitMaskImage: 'radial-gradient(ellipse 60% 55% at 50% 48%, #000 0%, transparent 100%)',
+          maskImage: 'radial-gradient(ellipse 60% 55% at 50% 48%, #000 0%, transparent 100%)',
+        }}
+      />
+
+      {/* Quiet corner chrome */}
+      {onBackToLanding && (
         <button
+          type="button"
+          onClick={onBackToLanding}
+          className="fixed top-4 left-4 md:top-6 md:left-6 z-20 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors duration-150 cursor-pointer"
+        >
+          <Home size={14} />
+          <span>Home</span>
+        </button>
+      )}
+
+      <div className="fixed top-4 right-4 md:top-6 md:right-6 z-20 flex items-center gap-2">
+        {!isConfigured && (
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-500/10 border border-rose-200/80 dark:border-rose-500/25 text-rose-700 dark:text-rose-300 text-[11px] font-medium">
+            <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+            <span>Offline</span>
+          </div>
+        )}
+        <button
+          type="button"
           onClick={() => setDarkModePreference(darkMode ? 'light' : 'dark')}
-          className="p-3 rounded-2xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 text-slate-500 dark:text-amber-400 hover:scale-105 active:scale-95 transition-all shadow-sm"
+          className="w-9 h-9 inline-flex items-center justify-center rounded-lg bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800 text-slate-500 dark:text-amber-400 hover:text-slate-900 dark:hover:text-amber-300 hover:bg-white dark:hover:bg-slate-800 transition-colors duration-150 cursor-pointer"
           title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
           aria-label="Toggle display theme"
         >
-          {darkMode ? <Sun size={18} className="text-amber-400 animate-in spin-in-90 duration-300" /> : <Moon size={18} className="text-slate-600" />}
+          {darkMode ? <Sun size={16} className="text-amber-400 animate-in spin-in-90 duration-200" /> : <Moon size={16} className="text-slate-600" />}
         </button>
       </div>
 
-      {/* Dynamic Background */}
-      <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary-light/40 dark:bg-cyan-500/10 blur-[100px] rounded-full -z-10"></div>
-      <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-teal-500/5 dark:bg-indigo-500/10 blur-[100px] rounded-full -z-10"></div>
-      
-      <div className="w-full max-w-[400px] animate-in fade-in zoom-in-95 duration-300">
-        <div className="bg-white dark:bg-[#0f172a] md:shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:md:shadow-[0_20px_50px_rgba(0,0,0,0.6)] md:border border-slate-100 dark:border-slate-800/80 rounded-2xl overflow-hidden">
-          
-          <div className="p-8 md:p-12 space-y-10">
-            {/* Brand Header */}
-            <BrandLogo companyName={companyName} />
+      {/* Main centered stack */}
+      <div className="w-full max-w-[388px] relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <div className="bg-transparent sm:bg-white sm:dark:bg-[#0d1422] sm:border sm:border-slate-200/80 sm:dark:border-slate-800/90 sm:rounded-2xl sm:shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_36px_-12px_rgba(15,23,42,0.08)] sm:dark:shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_24px_60px_-20px_rgba(0,0,0,0.75)] px-2 sm:px-8 py-4 sm:py-9 space-y-7">
+          <BrandLogo
+            companyName={companyName}
+            subtitle={showForgot ? (forgotStatus === 'sent' ? 'Reset link sent' : 'Reset your password') : 'Sign in to Company OS'}
+          />
 
-            {/* Forgot Password Flow */}
-            {showForgot ? (
-              <div className="space-y-6">
-                {forgotStatus === 'sent' ? (
-                  <div className="flex flex-col items-center gap-5 text-center py-2">
-                    <div className="p-4 bg-emerald-50 rounded-full">
-                      <CheckCircle2 size={36} className="text-emerald-500" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-slate-800">Check your email</p>
-                      <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                        A password reset link was sent to <span className="font-bold text-slate-600">{forgotEmail}</span>. Check spam if you don't see it.
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => { setShowForgot(false); setForgotStatus('idle'); setForgotEmail(''); setForgotError(''); }}
-                      className="w-full py-4 bg-primary text-white rounded-xl font-semibold text-xs uppercase tracking-[0.2em] shadow-sm hover:bg-primary-hover active:scale-[0.97] transition-all flex items-center justify-center gap-3"
-                    >
-                      Back to Login <ArrowRight size={16} />
-                    </button>
+          {/* Forgot Password Flow */}
+          {showForgot ? (
+            <div className="space-y-5">
+              {forgotStatus === 'sent' ? (
+                <div className="flex flex-col items-center gap-4 text-center py-1">
+                  <div className="w-11 h-11 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/25 flex items-center justify-center">
+                    <CheckCircle2 size={22} className="text-emerald-600 dark:text-emerald-400" />
                   </div>
-                ) : (
-                  <form onSubmit={handleForgotPassword} className="space-y-5">
-                    <div className="text-center space-y-1">
-                      <p className="text-sm font-semibold text-slate-800">Reset Password</p>
-                      <p className="text-xs text-slate-400">Enter your email and we'll send a reset link.</p>
+                  <p className="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed max-w-[280px]">
+                    We sent a password reset link to <span className="font-medium text-slate-900 dark:text-slate-100">{forgotEmail}</span>. Check spam if it doesn&apos;t arrive shortly.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => { setShowForgot(false); setForgotStatus('idle'); setForgotEmail(''); setForgotError(''); }}
+                    className="group w-full h-11 bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 rounded-xl font-medium text-[14px] transition-all duration-150 active:scale-[0.99] inline-flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>Back to sign in</span>
+                    <ArrowRight size={15} className="transition-transform duration-150 group-hover:translate-x-0.5" />
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleForgotPassword} className="space-y-4">
+                  <div className="space-y-1.5">
+                    <label htmlFor="forgot-email" className="block text-[12px] font-medium text-slate-700 dark:text-slate-300">
+                      Work email
+                    </label>
+                    <div className="relative group">
+                      <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 group-focus-within:text-slate-700 dark:group-focus-within:text-slate-200 transition-colors pointer-events-none" size={16} />
+                      <input
+                        id="forgot-email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        className="w-full h-11 pl-10 pr-3.5 bg-white dark:bg-[#080d18] border border-slate-200 dark:border-slate-700/80 rounded-xl text-[14px] font-normal text-slate-900 dark:text-slate-100 outline-none transition-all duration-150 focus:border-slate-900 dark:focus:border-sky-400 focus:ring-3 focus:ring-slate-900/10 dark:focus:ring-sky-400/20 placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                        placeholder="name@company.com"
+                        value={forgotEmail}
+                        onChange={e => setForgotEmail(e.target.value)}
+                      />
                     </div>
-                    <div className="space-y-1.5">
-                      <label className="text-[9px] font-semibold text-slate-400 uppercase tracking-widest px-1">Organization Email</label>
-                      <div className="relative group">
-                        <Mail className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors z-10" size={18} />
-                        <input
-                          type="email"
-                          required
-                          autoComplete="email"
-                          className="w-full pl-14 pr-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold text-slate-900 outline-none transition-all focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary-light placeholder:text-slate-300"
-                          placeholder="e.g. name@company.com"
-                          value={forgotEmail}
-                          onChange={e => setForgotEmail(e.target.value)}
-                        />
-                      </div>
+                  </div>
+                  {forgotStatus === 'error' && (
+                    <div className="p-3 bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 rounded-xl border border-rose-200/80 dark:border-rose-500/25 flex items-start gap-2.5 text-[12px] leading-snug">
+                      <AlertCircle size={15} className="shrink-0 mt-0.5" />
+                      <span>{forgotError}</span>
                     </div>
-                    {forgotStatus === 'error' && (
-                      <div className="p-3.5 bg-rose-50 text-rose-600 rounded-xl border border-rose-100 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-wider">
-                        <AlertCircle size={14} className="flex-shrink-0" />
-                        <span>{forgotError}</span>
-                      </div>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={forgotStatus === 'loading'}
+                    className="group w-full h-11 bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 rounded-xl font-medium text-[14px] transition-all duration-150 active:scale-[0.99] inline-flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                  >
+                    {forgotStatus === 'loading' ? (
+                      <RefreshCw className="animate-spin" size={16} />
+                    ) : (
+                      <>
+                        <span>Send reset link</span>
+                        <ArrowRight size={15} className="transition-transform duration-150 group-hover:translate-x-0.5" />
+                      </>
                     )}
-                    <button
-                      type="submit"
-                      disabled={forgotStatus === 'loading'}
-                      className="w-full py-4 bg-primary text-white rounded-xl font-semibold text-xs uppercase tracking-[0.2em] shadow-sm hover:bg-primary-hover active:scale-[0.97] transition-all flex items-center justify-center gap-3 disabled:opacity-70"
-                    >
-                      {forgotStatus === 'loading' ? <RefreshCw className="animate-spin" size={18} /> : <>Send Reset Link <ArrowRight size={16} /></>}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => { setShowForgot(false); setForgotStatus('idle'); setForgotError(''); }}
-                      className="w-full py-2.5 text-slate-400 text-[10px] font-semibold uppercase tracking-widest hover:text-primary transition-colors"
-                    >
-                      Back to Login
-                    </button>
-                  </form>
-                )}
-              </div>
-            ) : (
-            <form onSubmit={handleLogin} className="space-y-6" autoComplete="on" method="post" action=".">
-              <div className="space-y-5">
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setShowForgot(false); setForgotStatus('idle'); setForgotError(''); }}
+                    className="w-full py-1.5 text-[12px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-150 cursor-pointer"
+                  >
+                    Back to sign in
+                  </button>
+                </form>
+              )}
+            </div>
+          ) : (
+            <form onSubmit={handleLogin} className="space-y-4" autoComplete="on" method="post" action=".">
+              <div className="space-y-3.5">
                 <div className="space-y-1.5">
-                  <label htmlFor="login-email" className="text-[9px] font-semibold text-slate-400 uppercase tracking-widest px-1">Organization Email</label>
+                  <label htmlFor="login-email" className="block text-[12px] font-medium text-slate-700 dark:text-slate-300">
+                    Email
+                  </label>
                   <div className="relative group">
-                    <Mail className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors z-10" size={18} />
+                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 group-focus-within:text-slate-700 dark:group-focus-within:text-slate-200 transition-colors pointer-events-none" size={16} />
                     <input
                       id="login-email"
                       type="email"
                       name="email"
                       autoComplete="username"
                       required
-                      className="w-full pl-14 pr-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold text-slate-900 outline-none transition-all focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary-light placeholder:text-slate-300"
+                      className="w-full h-11 pl-10 pr-3.5 bg-white dark:bg-[#080d18] border border-slate-200 dark:border-slate-700/80 rounded-xl text-[14px] font-normal text-slate-900 dark:text-slate-100 outline-none transition-all duration-150 focus:border-slate-900 dark:focus:border-sky-400 focus:ring-3 focus:ring-slate-900/10 dark:focus:ring-sky-400/20 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                       value={email}
                       onChange={e => setEmail(e.target.value)}
-                      placeholder="e.g. name@company.com"
+                      placeholder="name@company.com"
                     />
                   </div>
                 </div>
-                
+
                 <div className="space-y-1.5">
-                  <label htmlFor="login-password" className="text-[9px] font-semibold text-slate-400 uppercase tracking-widest px-1">Security Credentials</label>
+                  <div className="flex items-center justify-between">
+                    <label htmlFor="login-password" className="text-[12px] font-medium text-slate-700 dark:text-slate-300">
+                      Password
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => { setShowForgot(true); setForgotEmail(email); setForgotStatus('idle'); setForgotError(''); }}
+                      className="text-[12px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-150 cursor-pointer"
+                    >
+                      Forgot?
+                    </button>
+                  </div>
                   <div className="relative group">
-                    <Lock className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors z-10" size={18} />
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 group-focus-within:text-slate-700 dark:group-focus-within:text-slate-200 transition-colors pointer-events-none" size={16} />
                     <input
                       id="login-password"
-                      type={showPassword ? "text" : "password"}
+                      type={showPassword ? 'text' : 'password'}
                       name="password"
                       autoComplete="current-password"
                       required
-                      className="w-full pl-14 pr-12 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold text-slate-900 outline-none transition-all focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary-light placeholder:text-slate-300"
+                      className="w-full h-11 pl-10 pr-10 bg-white dark:bg-[#080d18] border border-slate-200 dark:border-slate-700/80 rounded-xl text-[14px] font-normal text-slate-900 dark:text-slate-100 outline-none transition-all duration-150 focus:border-slate-900 dark:focus:border-sky-400 focus:ring-3 focus:ring-slate-900/10 dark:focus:ring-sky-400/20 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                       value={password}
                       onChange={e => setPassword(e.target.value)}
-                      placeholder="Your secret key"
+                      placeholder="Enter your password"
                     />
-                    <button 
-                      type="button" 
-                      onClick={() => setShowPassword(!showPassword)} 
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300 hover:text-primary transition-colors z-10 p-1"
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 transition-colors duration-150 cursor-pointer"
                     >
-                      {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                      {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                     </button>
                   </div>
                 </div>
               </div>
 
               {error && (
-                <div className="p-3.5 bg-rose-50 text-rose-600 rounded-xl border border-rose-100 animate-in shake space-y-2">
-                  <div className="flex flex-col md:flex-row items-start md:items-center gap-3 text-[10px] font-semibold uppercase tracking-wider">
-                    <div className="flex items-center gap-3">
-                      <AlertCircle size={14} className="flex-shrink-0" />
-                      <span>{error}</span>
-                    </div>
+                <div className="p-3 bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 rounded-xl border border-rose-200/80 dark:border-rose-500/25 space-y-2 animate-in fade-in duration-200">
+                  <div className="flex items-start gap-2.5 text-[12px] font-medium leading-snug">
+                    <AlertCircle size={15} className="shrink-0 mt-0.5" />
+                    <span className="flex-1">{error}</span>
                     {showResend && (
                       <button
                         type="button"
                         onClick={handleResendVerification}
-                        className="ml-auto flex items-center gap-1 bg-white px-2 py-1 rounded-md shadow-sm text-rose-600 hover:text-rose-800 transition-colors"
+                        className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-500/30 text-[11px] font-medium text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-500/20 transition-colors cursor-pointer"
                       >
-                        <Send size={10} /> Resend Link
+                        <Send size={10} /> Resend
                       </button>
                     )}
                   </div>
                   {showResend && (
-                    <p className="text-[11px] font-medium normal-case tracking-normal text-rose-500/90 leading-snug">
-                      Already requested a link? <span className="font-bold">Check your spam or junk folder</span> before resending — verification emails from <span className="font-mono">noreply@openhrapp.com</span> sometimes land there.
+                    <p className="text-[11px] text-rose-600/85 dark:text-rose-300/80 leading-snug pl-6">
+                      Check your spam folder before resending — emails from <span className="font-mono">noreply@openhrapp.com</span> may land there.
                     </p>
                   )}
                 </div>
               )}
 
-              <div className="space-y-4">
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="w-full py-4 bg-primary text-white rounded-xl font-semibold text-xs uppercase tracking-[0.2em] shadow-sm hover:bg-primary-hover active:scale-[0.97] transition-all flex items-center justify-center gap-3 disabled:opacity-70 mt-2"
-                >
-                  {isLoading ? <RefreshCw className="animate-spin" size={18} /> : <>Continue <ArrowRight size={16} /></>}
-                </button>
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="group w-full h-11 bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 rounded-xl font-medium text-[14px] tracking-[-0.01em] transition-all duration-150 active:scale-[0.99] inline-flex items-center justify-center gap-2 disabled:opacity-60 mt-1 cursor-pointer"
+              >
+                {isLoading ? (
+                  <RefreshCw className="animate-spin" size={16} />
+                ) : (
+                  <>
+                    <span>Sign in</span>
+                    <ArrowRight size={15} className="transition-transform duration-150 group-hover:translate-x-0.5" />
+                  </>
+                )}
+              </button>
 
+              {onRegisterClick && (
                 <button
                   type="button"
-                  onClick={() => { setShowForgot(true); setForgotEmail(email); setForgotStatus('idle'); setForgotError(''); }}
-                  className="w-full py-2 text-slate-400 text-[10px] font-semibold uppercase tracking-widest hover:text-primary transition-colors"
+                  onClick={onRegisterClick}
+                  className="w-full h-10 bg-transparent hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 rounded-xl font-medium text-[13px] transition-colors duration-150 inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  Forgot Password?
+                  <Building2 size={14} /> Register organization
                 </button>
-
-                {onRegisterClick ? (
-                  <button
-                    type="button"
-                    onClick={onRegisterClick}
-                    className="w-full py-3 bg-slate-50 text-slate-600 border border-slate-200 rounded-xl font-semibold text-[10px] uppercase tracking-widest hover:bg-white hover:border-slate-300 transition-all flex items-center justify-center gap-2"
-                  >
-                    <Building2 size={14} /> Register New Organization
-                  </button>
-                ) : (
-                  <div className="py-2 text-center">
-                    <p className="text-[11px] text-slate-400 font-medium">
-                      Internal corporate system. Contact HR for access credentials.
-                    </p>
-                  </div>
-                )}
-
-                {/* Back to Home */}
-                {onBackToLanding && (
-                  <button
-                    type="button"
-                    onClick={onBackToLanding}
-                    className="w-full py-2.5 text-slate-400 text-[10px] font-semibold uppercase tracking-widest hover:text-primary transition-colors flex items-center justify-center gap-2"
-                  >
-                    <Home size={12} /> Back to Home
-                  </button>
-                )}
-
-                {/* Utils Row: Install & Reset */}
-                <div className="flex justify-center items-center gap-4 pt-4 border-t border-slate-50">
-                   {!isInstalled && (
-                   <button
-                     type="button"
-                     onClick={handleInstallClick}
-                     className="flex items-center gap-2 px-4 py-2 text-slate-400 rounded-xl text-[10px] font-semibold uppercase tracking-widest hover:text-primary transition-colors"
-                   >
-                     <Download size={12} /> {isIOS && !canPrompt ? 'App Guide' : 'Install App'}
-                   </button>
-                   )}
-
-                   <div className="w-px h-3 bg-slate-200"></div>
-
-                   <button
-                     type="button"
-                     onClick={handleCheckForUpdates}
-                     className="flex items-center gap-2 px-4 py-2 text-slate-400 rounded-xl text-[10px] font-semibold uppercase tracking-widest hover:text-primary transition-colors"
-                     title="Check for app updates without signing out"
-                   >
-                     <RefreshCw size={12} /> Updates
-                   </button>
-
-                   <div className="w-px h-3 bg-slate-200"></div>
-
-                   <button
-                     type="button"
-                     onClick={handleSystemReset}
-                     className="flex items-center gap-2 px-4 py-2 text-slate-400 rounded-xl text-[10px] font-semibold uppercase tracking-widest hover:text-rose-600 transition-colors"
-                     title="Clear all app data and reload (destructive — signs you out)"
-                   >
-                     <RotateCcw size={12} /> Reset Cache
-                   </button>
-                </div>
-              </div>
+              )}
             </form>
-            )} {/* end showForgot */}
-          </div>
+          )}
         </div>
 
-        {/* System Version */}
-        <p className="text-center mt-6 text-[8px] font-semibold text-slate-400 uppercase tracking-[0.3em]">EcoGlobal Trading BD · Company OS</p>
+        {/* Quiet single-row footer beneath card */}
+        <div className="mt-5 flex flex-col items-center gap-2">
+          <div className="flex items-center justify-center gap-3 text-[11px] font-medium text-slate-400 dark:text-slate-500">
+            {!isInstalled && (
+              <>
+                <button
+                  type="button"
+                  onClick={handleInstallClick}
+                  className="inline-flex items-center gap-1 whitespace-nowrap hover:text-slate-700 dark:hover:text-slate-300 transition-colors duration-150 cursor-pointer"
+                >
+                  <Download size={11} />
+                  <span>{isIOS && !canPrompt ? 'App guide' : 'Install'}</span>
+                </button>
+                <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={handleCheckForUpdates}
+              className="inline-flex items-center gap-1 whitespace-nowrap hover:text-slate-700 dark:hover:text-slate-300 transition-colors duration-150 cursor-pointer"
+              title="Check for app updates without signing out"
+            >
+              <RefreshCw size={11} />
+              <span>Updates</span>
+            </button>
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
+            <button
+              type="button"
+              onClick={handleSystemReset}
+              className="inline-flex items-center gap-1 whitespace-nowrap hover:text-rose-600 dark:hover:text-rose-400 transition-colors duration-150 cursor-pointer"
+              title="Clear all app data and reload (destructive — signs you out)"
+            >
+              <RotateCcw size={11} />
+              <span>Reset cache</span>
+            </button>
+          </div>
+
+          {!onRegisterClick && (
+            <p className="text-[11px] text-slate-400/90 dark:text-slate-500/90 text-center">
+              Internal portal · Contact HR for access
+            </p>
+          )}
+        </div>
       </div>
 
       {/* Installation Instructions Popup */}
       {showInstallHelp && (
         <div
-          className="fixed inset-0 z-[110] bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-[110] bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4 animate-in fade-in duration-200"
           role="dialog"
           aria-modal="true"
           aria-label="Install Guide"
           onClick={() => setShowInstallHelp(false)}
         >
-           <div
-             className="bg-white dark:bg-slate-900 w-full max-w-sm rounded-[2rem] p-6 shadow-xl animate-in slide-in-from-bottom-10 border border-slate-100 dark:border-slate-800"
-             onClick={e => e.stopPropagation()}
-           >
-              <div className="flex justify-between items-center mb-6">
-                 <h3 className="text-sm font-semibold text-slate-900 uppercase tracking-tight flex items-center gap-2">
-                   <Download size={16} className="text-primary"/> Install Guide
-                 </h3>
-                 <button onClick={() => setShowInstallHelp(false)} className="p-2 bg-slate-100 rounded-full text-slate-400 hover:bg-slate-200 hover:text-slate-900 transition-colors"><X size={16}/></button>
-              </div>
-              
-              {isIOS ? (
-                <div className="space-y-5">
-                   <p className="text-xs font-medium text-slate-500 leading-relaxed">To install this app on your iPhone or iPad, please follow these steps:</p>
-                   <div className="space-y-3">
-                      <div className="flex items-center gap-4 p-3 bg-slate-50 rounded-2xl">
-                         <div className="w-8 h-8 rounded-xl bg-white shadow-sm flex items-center justify-center text-blue-500"><Share size={18} /></div>
-                         <div className="text-xs font-bold text-slate-700">1. Tap the <span className="text-blue-600">Share</span> button in Safari</div>
-                      </div>
-                      <div className="flex items-center gap-4 p-3 bg-slate-50 rounded-2xl">
-                         <div className="w-8 h-8 rounded-xl bg-white shadow-sm flex items-center justify-center text-slate-900 font-semibold text-[10px]">+</div>
-                         <div className="text-xs font-bold text-slate-700">2. Select <span className="text-slate-900">Add to Home Screen</span></div>
-                      </div>
-                      <div className="flex items-center gap-4 p-3 bg-slate-50 rounded-2xl">
-                         <div className="w-8 h-8 rounded-xl bg-white shadow-sm flex items-center justify-center text-slate-900 font-semibold text-[10px]">Add</div>
-                         <div className="text-xs font-bold text-slate-700">3. Tap <span className="text-blue-600">Add</span> (top right)</div>
-                      </div>
-                   </div>
-                </div>
-              ) : isMobile ? (
-                <div className="space-y-5">
-                   <p className="text-xs font-medium text-slate-500 leading-relaxed">For the best experience, open this page in <span className="text-slate-900 font-bold">Google Chrome</span> browser. If you are already using Chrome or another browser, follow these steps:</p>
-                   <div className="space-y-3">
-                      <div className="flex items-center gap-4 p-3 bg-slate-50 rounded-2xl">
-                         <div className="w-8 h-8 rounded-xl bg-white shadow-sm flex items-center justify-center text-slate-600"><MoreVertical size={18} /></div>
-                         <div className="text-xs font-bold text-slate-700">1. Tap the <span className="text-slate-900">Menu</span> button (⋮ or ⋯)</div>
-                      </div>
-                      <div className="flex items-center gap-4 p-3 bg-slate-50 rounded-2xl">
-                         <div className="w-8 h-8 rounded-xl bg-white shadow-sm flex items-center justify-center text-primary"><Download size={18} /></div>
-                         <div className="text-xs font-bold text-slate-700">2. Look for <span className="text-slate-900">Install App</span>, <span className="text-slate-900">Add to Home Screen</span>, or <span className="text-slate-900">Add shortcut</span></div>
-                      </div>
-                      <div className="flex items-center gap-4 p-3 bg-slate-50 rounded-2xl">
-                         <div className="w-8 h-8 rounded-xl bg-white shadow-sm flex items-center justify-center text-emerald-500 font-semibold text-[10px]">✓</div>
-                         <div className="text-xs font-bold text-slate-700">3. Confirm and the app will be added to your <span className="text-slate-900">Home Screen</span></div>
-                      </div>
-                   </div>
+          <div
+            className="bg-white dark:bg-[#0d1422] w-full max-w-sm rounded-2xl p-6 shadow-2xl animate-in slide-in-from-bottom-4 duration-200 border border-slate-200 dark:border-slate-800"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="flex justify-between items-center mb-5">
+              <h3 className="text-[14px] font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                <Download size={15} className="text-slate-500 dark:text-slate-400" />
+                <span>Install app</span>
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowInstallHelp(false)}
+                aria-label="Close"
+                className="p-1.5 rounded-lg text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer"
+              >
+                <X size={16} />
+              </button>
+            </div>
 
+            {isIOS ? (
+              <div className="space-y-4">
+                <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  To install on iPhone or iPad:
+                </p>
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-800 rounded-xl">
+                    <div className="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0"><Share size={15} /></div>
+                    <div className="text-[13px] text-slate-700 dark:text-slate-200">Tap <strong className="font-semibold">Share</strong> in Safari</div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-800 rounded-xl">
+                    <div className="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-100 font-semibold text-sm shrink-0">+</div>
+                    <div className="text-[13px] text-slate-700 dark:text-slate-200">Select <strong className="font-semibold">Add to Home Screen</strong></div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-800 rounded-xl">
+                    <div className="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-100 font-semibold text-[10px] shrink-0">Add</div>
+                    <div className="text-[13px] text-slate-700 dark:text-slate-200">Tap <strong className="font-semibold">Add</strong> in the top right</div>
+                  </div>
                 </div>
-              ) : (
-                <div className="space-y-5">
-                   <p className="text-xs font-medium text-slate-500 leading-relaxed">If the automatic prompt didn't appear, you can install manually:</p>
-                   <div className="space-y-3">
-                      <div className="flex items-center gap-4 p-3 bg-slate-50 rounded-2xl">
-                         <div className="w-8 h-8 rounded-xl bg-white shadow-sm flex items-center justify-center text-slate-600"><MoreVertical size={18} /></div>
-                         <div className="text-xs font-bold text-slate-700">1. Click the <span className="text-slate-900">Browser Menu</span> (⋮ three dots)</div>
-                      </div>
-                      <div className="flex items-center gap-4 p-3 bg-slate-50 rounded-2xl">
-                         <div className="w-8 h-8 rounded-xl bg-white shadow-sm flex items-center justify-center text-primary"><Download size={18} /></div>
-                         <div className="text-xs font-bold text-slate-700">2. Select <span className="text-slate-900">Install App</span> or <span className="text-slate-900">Install OpenHRApp</span></div>
-                      </div>
-                   </div>
+              </div>
+            ) : isMobile ? (
+              <div className="space-y-4">
+                <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  For the best experience, open this page in <strong className="font-medium text-slate-700 dark:text-slate-200">Google Chrome</strong>:
+                </p>
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-800 rounded-xl">
+                    <div className="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 shrink-0"><MoreVertical size={15} /></div>
+                    <div className="text-[13px] text-slate-700 dark:text-slate-200">Tap the browser menu (<strong className="font-semibold">⋮</strong> or <strong className="font-semibold">⋯</strong>)</div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-800 rounded-xl">
+                    <div className="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 shrink-0"><Download size={15} /></div>
+                    <div className="text-[13px] text-slate-700 dark:text-slate-200">Choose <strong className="font-semibold">Install app</strong> or <strong className="font-semibold">Add to Home screen</strong></div>
+                  </div>
                 </div>
-              )}
-              
-              <button onClick={() => setShowInstallHelp(false)} className="w-full mt-6 py-4 bg-primary text-white rounded-2xl font-semibold uppercase text-[10px] tracking-widest shadow-lg shadow-primary-light">Close Instructions</button>
-           </div>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  If the automatic prompt didn&apos;t appear:
+                </p>
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-800 rounded-xl">
+                    <div className="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 shrink-0"><MoreVertical size={15} /></div>
+                    <div className="text-[13px] text-slate-700 dark:text-slate-200">Open the browser menu (<strong className="font-semibold">⋮</strong>)</div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-800 rounded-xl">
+                    <div className="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 shrink-0"><Download size={15} /></div>
+                    <div className="text-[13px] text-slate-700 dark:text-slate-200">Select <strong className="font-semibold">Install app</strong></div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setShowInstallHelp(false)}
+              className="w-full h-10 mt-5 bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 rounded-xl font-medium text-[13px] transition-colors cursor-pointer"
+            >
+              Done
+            </button>
+          </div>
         </div>
       )}
     </div>
