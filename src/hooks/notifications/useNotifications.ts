@@ -65,13 +65,15 @@ export function useNotifications() {
   // (e.g. from edge functions) without needing a page refresh.
   useEffect(() => {
     let channel: ReturnType<typeof supabase.channel> | null = null;
+    let cancelled = false;
 
     async function setupRealtime() {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) return;
+      if (!user || cancelled) return;
 
-      channel = supabase
-        .channel('notifications-realtime')
+      const channelName = `notifications-realtime-${user.id}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      const nextChannel = supabase
+        .channel(channelName)
         .on(
           'postgres_changes' as any,
           {
@@ -103,13 +105,19 @@ export function useNotifications() {
               prev.map(n => (n.id === record.id ? mapRealtimeRecord(record) : n)),
             );
           },
-        )
-        .subscribe();
+        );
+
+      if (cancelled) {
+        supabase.removeChannel(nextChannel as any).catch(() => {});
+        return;
+      }
+      channel = nextChannel.subscribe();
     }
 
     setupRealtime();
 
     return () => {
+      cancelled = true;
       if (channel) {
         supabase.removeChannel(channel as any).catch(() => {});
       }
