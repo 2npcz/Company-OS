@@ -92,7 +92,10 @@ const mapReviewRecord = (r: any): PerformanceReview => {
     selfRatings,
     managerRatings,
     attendanceSummary: {
-      totalWorkingDays: r.total_working_days || 0,
+      totalWorkingDays:
+        typeof r.total_working_days === 'number'
+          ? r.total_working_days
+          : (r.present_days || 0) + (r.absent_days || 0),
       presentDays: r.present_days || 0,
       lateDays: r.late_days || 0,
       absentDays: r.absent_days || 0,
@@ -349,13 +352,16 @@ export const reviewService = {
     const summary: AttendanceSummary = { totalWorkingDays: 0, presentDays: 0, lateDays: 0, absentDays: 0, earlyOutDays: 0, attendancePercentage: 0 };
     if (!isSupabaseConfigured()) return summary;
     try {
-      const { data, error } = await supabase
+      const orgId = apiClient.getOrganizationId();
+      let query = supabase
         .from('attendance')
         .select('id, employee_id, employee_name, date, check_in, check_out, status, remarks')
         .eq('employee_id', employeeId.trim())
         .gte('date', startDate)
         .lte('date', endDate)
         .order('date');
+      if (orgId) query = query.eq('organization_id', orgId);
+      const { data, error } = await query;
       if (error) throw error;
 
       const logs = (data ?? []).map(r => ({
