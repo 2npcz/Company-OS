@@ -57,15 +57,15 @@ describe('QA Regression Tests', () => {
         occurredAt: t0,
       });
 
-      const picked = q.pickNext(t0);
+      const picked = q.pickNext(inserted.queuedAt);
       expect(picked?.id).toBe(inserted.id);
       expect(q.list({ status: 'IN_FLIGHT' }).length).toBe(1);
 
       // Still fresh at +60s → stays IN_FLIGHT
-      expect(q.pickNext(t0 + 60_000)).toBeNull();
+      expect(q.pickNext(inserted.queuedAt + 60_000)).toBeNull();
 
       // Stale at +6m → recovered and picked again
-      const recovered = q.pickNext(t0 + 6 * 60_000);
+      const recovered = q.pickNext(inserted.queuedAt + 6 * 60_000);
       expect(recovered?.id).toBe(inserted.id);
       expect(recovered?.attempts).toBe(2);
     });
@@ -73,14 +73,14 @@ describe('QA Regression Tests', () => {
     it('moves stale IN_FLIGHT entry to DEAD_LETTER when maxAttempts reached', () => {
       const q = createCheckInSyncQueue({ storageKey: KEY, maxAttempts: 1 });
       const t0 = Date.now();
-      q.enqueue({
+      const inserted = q.enqueue({
         kind: 'CHECK_IN',
         payload: { employeeId: 'u1', employeeName: 'Alice', date: '2026-12-24', checkIn: '09:00', status: 'PRESENT', location: { lat: 0, lng: 0, address: 'HQ' }, dutyType: 'OFFICE' },
         occurredAt: t0,
       });
 
-      expect(q.pickNext(t0)).not.toBeNull();
-      expect(q.pickNext(t0 + 6 * 60_000)).toBeNull();
+      expect(q.pickNext(inserted.queuedAt)).not.toBeNull();
+      expect(q.pickNext(inserted.queuedAt + 6 * 60_000)).toBeNull();
       expect(q.list({ status: 'DEAD_LETTER' }).length).toBe(1);
     });
   });

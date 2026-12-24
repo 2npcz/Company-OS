@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | `npm ci` | Exit 0 (20 vulns; prod: 1 High `dompurify`, 1 Mod `semver`) | Prod High XSS eliminated (`dompurify@^3.5.2`); 1 Mod `node-abi/semver` remains |
 | `npx tsc --noEmit` | **FAIL** (~55+ `TS6133` + `EventModal` TS18048) | **PASS** (Exit 0, 0 errors) |
-| `npm run test:run` | 22 files, 420/420 passed | **26 files, 441/441 passed** (+21 new regression tests) |
+| `npm run test:run` | 22 files, 420/420 passed | **26 files, 445/445 passed** (+25 new regression tests) |
 | `npx vite build` (blank env vars) | Exit 0 (`index-*.css` 181.3 kB, **0** `animate-in` CSS) | **Exit 0** (`index-*.css` 189.9 kB, full `tw-animate-css` utilities, 69 precache entries) |
 | Connector build (`connector && npm run build`) | Exit 0 (`tsc`), 0 vulns | **PASS** (Exit 0) |
 | Migrations on empty PGlite DB | 39/41 OK (`0009`, `0016` require `pg_net`) | 40/42 OK (added `0042`; `0009`/`0016` remain **BLOCKED** for `pg_net`/`pg_cron`) |
@@ -136,4 +136,23 @@ Final live timing verification after commit `8597e49` (`@layer base` defaults):
 9. **Client-side timezone consistency:** `hhmmToISO` and `isoToHHMM` both use browser local TZ (round-trips consistently for `Asia/Dhaka` users, but remote-TZ admins viewing Dhaka records may see shifted local times). Consider pinning an explicit org timezone (`Intl.DateTimeFormat` with `timeZone`).
 10. **Chunk size warning:** `dist/assets/index-*.js` is ~1,092 kB minified (305 kB gzip). Functional, but worth splitting vendor chunks (`jspdf`, `html2canvas`, `recharts`, etc.) via `manualChunks`.
 11. **`review_cycles` / `performance_reviews.total_working_days`:** `review.service.ts#createReview` omits `total_working_days` (absent from schema), so it resets to `0` on reload.
-12. **Logout WS/fetch abort noise:** Signing out triggers `POST /auth/v1/logout?scope=global -> net::ERR_ABORTED` on the transition teardown (benign locally, worth checking in staging).
+## 6. Post-QA Polish & Daily-Use Fixes (Branch `qa/full-check`)
+
+Migration `0042_qa_security_rls_hardening.sql` has been applied to Supabase by the user. The following additional local commits harden daily-use flows and load performance:
+
+| Commit | Change |
+| --- | --- |
+| `6cdc4b1` | Redesigned `Login.tsx` (sign-in, forgot password, and install guide) to a minimal Light/Dark layout; resolved the minor `CookieConsent` / `Reset cache` overlap (`89px` clearance at `1440×900`). |
+| `2874e7b` | Added batch `resolveSignedStorageUrls` in `supabase.ts` and switched private `avatars` URL resolution in `auth.service.ts`, `employee.service.ts`, and `superadmin.service.ts` to signed URLs (plus guard so expiring signed URLs are never written back to Postgres). *Remaining: frozen `sessionManager.ts:58` still uses `getSupabaseStorageUrl('avatars', ...)` until edit approval.* |
+| `1746a0c` | Derived `totalWorkingDays` fallback (`present_days + absent_days`) in `review.service.ts#mapReviewRecord` (no extra SQL migration required) and scoped `calculateAttendanceSummary` to `organization_id`. |
+| `8753493` | Added zero-dependency `src/utils/timezone.ts` (`Intl.DateTimeFormat`, DST-safe two-pass conversion) and pinned `attendance.service.ts` and `useAttendance.ts` to the org's configured IANA timezone; added 4 unit tests in `src/test/qaRegressions.test.ts`. |
+| `20499b4` | Consolidated duplicate `employeeService.ts` callers (`EmployeeLeaveFlow.tsx`, `EmployeeLeaveModule.tsx`) into `hrService.saveLeaveRequest`, deleted `employeeService.ts`, and redirected restricted route hashes back to `#/dashboard` in `App.tsx`. |
+| `6a5a5f6` | Added `manualChunks` (`vendor-react`, `vendor-supabase`, `vendor-icons`, `vendor-charts`) in `vite.config.ts` and lazy-loaded secondary public pages (including `ChangelogPage`, 195.8 kB) in `App.tsx` — entry bundle reduced from **1,094.6 kB (305.5 kB gzip)** to **347.0 kB (92.8 kB gzip)** with zero chunk-size warnings. |
+
+Also fixed a 1ms `Date.now()` clock race in `src/test/qaRegressions.test.ts` by passing `inserted.queuedAt` to `pickNext`.
+
+### Remaining Follow-Ups
+- **Frozen file approval needed**: `src/services/session/sessionManager.ts:58` still builds a public URL for private `avatars` on session restore. Approve editing `sessionManager.ts` if you want restored sessions to sign avatars too.
+- **Hardcoded branding**: 13 files in `src/` still contain `"EcoGlobal"` strings.
+- **Real-world verification**: Custom SMTP + sender hint (`noreply@openhrapp.com` in `Login.tsx`), `pg_cron`/`pg_net` (`0009`, `0016`), real Android/iOS PWA GPS/camera, physical ZKTeco `MB460` sync, and dev-dep advisory upgrades (`vite`, `cross-spawn`, `node-abi/semver`).
+
