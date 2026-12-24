@@ -1,5 +1,5 @@
 
-import { supabase, isSupabaseConfigured, getSupabaseStorageUrl } from './supabase';
+import { supabase, isSupabaseConfigured, resolveSignedStorageUrls } from './supabase';
 import { apiClient, dedupe, resolveOrgId } from './api.client';
 import { Employee } from '../types';
 import { convertToWebP } from '../utils/imageConvert';
@@ -25,7 +25,7 @@ function mapProfileToEmployee(r: any): Employee {
     role: (r.role || 'EMPLOYEE').toUpperCase(),
     department: r.department || 'Unassigned',
     designation: r.designation || 'Staff',
-    avatar: r.avatar ? getSupabaseStorageUrl('avatars', r.avatar) : undefined,
+    avatar: r.avatar || undefined,
     joiningDate: r.joining_date || '',
     mobile: r.mobile || '',
     emergencyContact: r.emergency_contact || '',
@@ -66,6 +66,15 @@ export const employeeService = {
 
         console.log(`[EmployeeService] Fetched ${data?.length ?? 0} employees`);
         const result = (data ?? []).map(mapProfileToEmployee);
+        const signedMap = await resolveSignedStorageUrls(
+          'avatars',
+          result.map((e) => e.avatar),
+        );
+        for (const emp of result) {
+          if (emp.avatar) {
+            emp.avatar = signedMap.get(emp.avatar);
+          }
+        }
         cachedEmployees = result;
         empCacheTimestamp = Date.now();
         return result;
@@ -177,7 +186,10 @@ export const employeeService = {
           }
         }
       } else if (typeof updates.avatar === 'string' && (updates.avatar.startsWith('http://') || updates.avatar.startsWith('https://'))) {
-        payload.avatar = updates.avatar;
+        // Don't persist expiring signed storage URLs back into the database column
+        if (!updates.avatar.includes('/storage/v1/object/sign/avatars/')) {
+          payload.avatar = updates.avatar;
+        }
       } else if (updates.avatar === '' || updates.avatar === null) {
         payload.avatar = null;
       }

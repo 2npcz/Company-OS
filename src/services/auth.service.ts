@@ -1,24 +1,27 @@
-import { supabase, isSupabaseConfigured } from './supabase';
+import { supabase, isSupabaseConfigured, getSupabaseSignedUrl } from './supabase';
 import { User } from '../types';
 import { organizationService } from './organization.service';
 import { sessionManager } from './session/sessionManager';
 import { apiClient } from './api.client';
 
 // Build the app User object from a Supabase profile row
-const profileToUser = (profile: Record<string, any>): User => ({
-  id: profile.id,
-  employeeId: profile.employee_id || '',
-  email: profile.email || '',
-  name: profile.name || 'User',
-  role: (profile.role || 'EMPLOYEE').toString().toUpperCase() as any,
-  department: profile.department || 'Unassigned',
-  designation: profile.designation || 'Staff',
-  teamId: profile.team_id || undefined,
-  organizationId: profile.organization_id || undefined,
-  avatar: profile.avatar
-    ? `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/avatars/${profile.avatar}`
-    : undefined,
-});
+const profileToUser = async (profile: Record<string, any>): Promise<User> => {
+  const avatar = profile.avatar
+    ? (await getSupabaseSignedUrl('avatars', profile.avatar)) ?? undefined
+    : undefined;
+  return {
+    id: profile.id,
+    employeeId: profile.employee_id || '',
+    email: profile.email || '',
+    name: profile.name || 'User',
+    role: (profile.role || 'EMPLOYEE').toString().toUpperCase() as any,
+    department: profile.department || 'Unassigned',
+    designation: profile.designation || 'Staff',
+    teamId: profile.team_id || undefined,
+    organizationId: profile.organization_id || undefined,
+    avatar,
+  };
+};
 
 export const authService = {
   async login(email: string, pass: string): Promise<{ user: User | null; error?: string }> {
@@ -55,7 +58,7 @@ export const authService = {
       return { user: null, error: 'Your account has been deactivated. Please contact your administrator.' };
     }
 
-    const appUser = profileToUser({ ...profile, email: authData.user.email });
+    const appUser = await profileToUser({ ...profile, email: authData.user.email });
     apiClient.setOrganizationId(profile.organization_id);
     apiClient.setAuthRole(profile.role);
     return { user: appUser };

@@ -1,4 +1,4 @@
-import { supabase, isSupabaseConfigured, getSupabaseStorageUrl } from './supabase';
+import { supabase, isSupabaseConfigured, getSupabaseStorageUrl, resolveSignedStorageUrls } from './supabase';
 import { apiClient } from './api.client';
 import { Organization, Employee, PlatformStats, SubscriptionStatus } from '../types';
 import { convertFileToWebP } from '../utils/imageConvert';
@@ -239,7 +239,7 @@ export const superAdminService = {
         .eq('organization_id', orgId)
         .order('created', { ascending: false });
       if (error) throw error;
-      return (data ?? []).map(r => ({
+      const users = (data ?? []).map(r => ({
         id: r.id,
         employeeId: r.employee_id || '',
         name: r.name || 'No Name',
@@ -247,7 +247,7 @@ export const superAdminService = {
         role: (r.role || 'EMPLOYEE').toString().toUpperCase() as any,
         department: r.department || 'Unassigned',
         designation: r.designation || 'Staff',
-        avatar: r.avatar ? getSupabaseStorageUrl('avatars', r.avatar) : undefined,
+        avatar: r.avatar || undefined,
         joiningDate: r.joining_date || '',
         mobile: r.mobile || '',
         emergencyContact: r.emergency_contact || '',
@@ -259,6 +259,14 @@ export const superAdminService = {
         verified: r.verified,
         organizationId: r.organization_id,
       })) as Employee[];
+      const signedMap = await resolveSignedStorageUrls(
+        'avatars',
+        users.map((u) => u.avatar),
+      );
+      for (const u of users) {
+        if (u.avatar) u.avatar = signedMap.get(u.avatar);
+      }
+      return users;
     } catch (e: any) {
       console.error('[SuperAdmin] Failed to fetch organization users:', e?.message || e);
       return [];
