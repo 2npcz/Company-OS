@@ -78,6 +78,15 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess, onRegisterClick, onBackTo
   const isConfigured = isSupabaseConfigured();
 
   useEffect(() => {
+    if (!showInstallHelp) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowInstallHelp(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [showInstallHelp]);
+
+  useEffect(() => {
     // 1. Detect platform
     // iOS: only Safari-based browsers on Apple devices
     // Mobile: Android, HarmonyOS (Honor/Huawei), or any other mobile device
@@ -359,8 +368,12 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess, onRegisterClick, onBackTo
 
   return (
     <div className="min-h-screen w-full flex flex-col bg-[#f8fafc] dark:bg-[#070b14] items-center justify-center p-4 relative overflow-hidden">
-      {/* Top Bar with Theme Toggle */}
-      <div className="absolute top-4 right-4 z-20">
+      {/* Top Bar with Connection Indicator and Theme Toggle */}
+      <div className="fixed top-4 right-4 md:top-6 md:right-6 z-20 flex items-center gap-2.5">
+        <div className="hidden md:flex items-center gap-2 bg-white/80 dark:bg-slate-800/80 backdrop-blur-md px-4 py-2 rounded-full border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+          <div className={`w-1.5 h-1.5 rounded-full ${isConfigured ? 'bg-emerald-500' : 'bg-rose-500'} animate-pulse`}></div>
+          <span className="text-[8px] font-semibold uppercase text-slate-500 dark:text-slate-300 tracking-[0.2em]">{isConfigured ? 'Node Connected' : 'No Connection'}</span>
+        </div>
         <button
           onClick={() => setDarkModePreference(darkMode ? 'light' : 'dark')}
           className="p-3 rounded-2xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 text-slate-500 dark:text-amber-400 hover:scale-105 active:scale-95 transition-all shadow-sm"
@@ -608,16 +621,19 @@ const Login: React.FC<LoginProps> = ({ onLoginSuccess, onRegisterClick, onBackTo
         <p className="text-center mt-6 text-[8px] font-semibold text-slate-400 uppercase tracking-[0.3em]">EcoGlobal Trading BD · Company OS</p>
       </div>
 
-      {/* Database Connection Indicator */}
-      <div className="fixed top-6 right-6 hidden md:flex items-center gap-2 bg-white/80 backdrop-blur-md px-4 py-1.5 rounded-full border border-slate-100 shadow-sm">
-        <div className={`w-1.5 h-1.5 rounded-full ${isConfigured ? 'bg-emerald-500' : 'bg-rose-500'} animate-pulse`}></div>
-        <span className="text-[8px] font-semibold uppercase text-slate-500 tracking-[0.2em]">{isConfigured ? 'Node Connected' : 'No Connection'}</span>
-      </div>
-
       {/* Installation Instructions Popup */}
       {showInstallHelp && (
-        <div className="fixed inset-0 z-[110] bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4 animate-in fade-in duration-200">
-           <div className="bg-white w-full max-w-sm rounded-[2rem] p-6 shadow-xl animate-in slide-in-from-bottom-10 border border-slate-100">
+        <div
+          className="fixed inset-0 z-[110] bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4 animate-in fade-in duration-200"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Install Guide"
+          onClick={() => setShowInstallHelp(false)}
+        >
+           <div
+             className="bg-white dark:bg-slate-900 w-full max-w-sm rounded-[2rem] p-6 shadow-xl animate-in slide-in-from-bottom-10 border border-slate-100 dark:border-slate-800"
+             onClick={e => e.stopPropagation()}
+           >
               <div className="flex justify-between items-center mb-6">
                  <h3 className="text-sm font-semibold text-slate-900 uppercase tracking-tight flex items-center gap-2">
                    <Download size={16} className="text-primary"/> Install Guide
