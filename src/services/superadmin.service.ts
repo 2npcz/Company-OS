@@ -515,9 +515,9 @@ export const superAdminService = {
     try {
       const { data, error } = await supabase
         .from('reports_queue')
-        .select('id, subject, status, sent_at, created_at, type')
+        .select('id, subject, status, sent_at, created, type')
         .like('type', `${BULK_CAMPAIGN_PREFIX}%`)
-        .order('created_at', { ascending: false })
+        .order('created', { ascending: false })
         .limit(2000);
       if (error) throw error;
 
@@ -527,7 +527,7 @@ export const superAdminService = {
         if (!t.startsWith(BULK_CAMPAIGN_PREFIX)) continue;
         const id = t.slice(BULK_CAMPAIGN_PREFIX.length);
         const status = (r.status || 'PENDING') as 'PENDING' | 'SENT' | 'FAILED';
-        const sentAt = r.sent_at || r.created_at;
+        const sentAt = r.sent_at || r.created;
         const existing = grouped.get(id);
         if (!existing) {
           grouped.set(id, {
@@ -562,7 +562,7 @@ export const superAdminService = {
         .from('reports_queue')
         .select('id, recipient_email, status, sent_at, error_message')
         .eq('type', `${BULK_CAMPAIGN_PREFIX}${campaignId}`)
-        .order('created_at', { ascending: false })
+        .order('created', { ascending: false })
         .limit(2000);
       if (error) throw error;
       return (data ?? []).map(r => ({
