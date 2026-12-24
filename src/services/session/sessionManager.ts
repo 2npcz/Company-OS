@@ -17,7 +17,7 @@
  *   - forceLogout() is the single exit path that clears the auth store.
  */
 
-import { supabase, isSupabaseConfigured, getSupabaseStorageUrl } from '../supabase';
+import { supabase, isSupabaseConfigured, getSupabaseSignedUrl } from '../supabase';
 import type { SupabaseUser } from '../supabase';
 import { User } from '../../types';
 import {
@@ -44,7 +44,10 @@ const listeners: Set<SessionListener> = new Set();
 
 // --- Helpers ---------------------------------------------------------------
 
-function buildUserFromModel(supabaseUser: SupabaseUser, profile: any): User {
+async function buildUserFromModel(supabaseUser: SupabaseUser, profile: any): Promise<User> {
+  const avatar = profile.avatar
+    ? (await getSupabaseSignedUrl('avatars', profile.avatar)) ?? undefined
+    : undefined;
   return {
     id: supabaseUser.id,
     employeeId: profile.employee_id || '',
@@ -55,7 +58,7 @@ function buildUserFromModel(supabaseUser: SupabaseUser, profile: any): User {
     designation: profile.designation || 'Staff',
     teamId: profile.team_id || undefined,
     organizationId: profile.organization_id || undefined,
-    avatar: profile.avatar ? getSupabaseStorageUrl('avatars', profile.avatar) : undefined,
+    avatar,
   };
 }
 
@@ -133,7 +136,7 @@ async function attemptRefresh(): Promise<RefreshResult> {
       // Sync user from refreshed session + profile
       if (data.user) {
         const { data: profile } = await supabase.from('profiles').select('*').eq('id', data.user.id).single();
-        if (profile) setUser(buildUserFromModel(data.user, profile));
+        if (profile) setUser(await buildUserFromModel(data.user, profile));
       }
       return { ok: true };
     } catch (err) {
@@ -193,7 +196,7 @@ export const sessionManager = {
     // starting point. On transient, a retry is scheduled by schedulers.
     if (!currentUser) {
       const { data: profile } = await supabase.from('profiles').select('*').eq('id', session.user.id).single();
-      const user = profile ? buildUserFromModel(session.user, profile) : null;
+      const user = profile ? await buildUserFromModel(session.user, profile) : null;
       setUser(user);
       return { user };
     }
