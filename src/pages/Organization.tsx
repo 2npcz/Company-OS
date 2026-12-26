@@ -90,7 +90,7 @@ const Organization: React.FC<OrganizationProps> = ({ initialTab }) => {
   const [leaveTypes, setLeaveTypes] = useState<CustomLeaveType[]>([]);
   const [overrideForm, setOverrideForm] = useState<Record<string, any>>({ employeeId: '' });
   const [selectedEmployeeIds, setSelectedEmployeeIds] = useState<Set<string>>(new Set());
-  const [shiftForm, setShiftForm] = useState<Partial<Shift>>({ name: '', startTime: '09:00', endTime: '18:00', lateGracePeriod: 5, earlyOutGracePeriod: 15, earliestCheckIn: '06:00', autoSessionCloseTime: '23:59', workingDays: ['Monday','Tuesday','Wednesday','Thursday','Sunday'], isDefault: false });
+  const [shiftForm, setShiftForm] = useState<Partial<Shift>>({ name: '', startTime: '09:00', endTime: '18:00', lateGracePeriod: 5, earlyOutGracePeriod: 15, earliestCheckIn: '06:00', autoSessionCloseTime: '23:59', workingDays: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Saturday'], isDefault: false });
   const [shiftOverrideForm, setShiftOverrideForm] = useState({ employeeId: '', shiftId: '', startDate: '', endDate: '', reason: '' });
   const [memberSearch, setMemberSearch] = useState('');
 
@@ -120,7 +120,7 @@ const Organization: React.FC<OrganizationProps> = ({ initialTab }) => {
       if (index !== null) {
         setShiftForm({ ...shifts[index] });
       } else {
-        setShiftForm({ name: '', startTime: '09:00', endTime: '18:00', lateGracePeriod: 5, earlyOutGracePeriod: 15, earliestCheckIn: '06:00', autoSessionCloseTime: '23:59', workingDays: ['Monday','Tuesday','Wednesday','Thursday','Sunday'], isDefault: false });
+        setShiftForm({ name: '', startTime: '09:00', endTime: '18:00', lateGracePeriod: 5, earlyOutGracePeriod: 15, earliestCheckIn: '06:00', autoSessionCloseTime: '23:59', workingDays: config.workingDays?.length ? [...config.workingDays] : ['Sunday','Monday','Tuesday','Wednesday','Thursday','Saturday'], isDefault: false });
       }
     } else if (type === 'SHIFT_OVERRIDE') {
       setShiftOverrideForm({ employeeId: '', shiftId: shifts[0]?.id || '', startDate: '', endDate: '', reason: '' });

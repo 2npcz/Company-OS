@@ -270,7 +270,50 @@ export const OrgSystem: React.FC<Props> = ({ config, onSave }) => {
             </div>
          </div>
 
-         <div className="pt-8 border-t border-slate-50">
+         <div className="pt-8 border-t border-slate-50 space-y-6">
+             <div className="space-y-4 p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                   <div>
+                      <h4 className="font-semibold text-slate-900 text-sm">Working Days &amp; Weekly Off-Days</h4>
+                      <p className="text-[11px] text-slate-500 mt-0.5">Unchecked days are treated as weekly holidays across attendance, reports, reviews, and auto-absent.</p>
+                   </div>
+                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      {(['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].filter(d => !(config.workingDays || []).includes(d)).join(', ')) || 'No weekly off-day'} off
+                   </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                   {(['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] as const).map(day => {
+                      const current = config.workingDays && config.workingDays.length > 0
+                         ? config.workingDays
+                         : ['Sunday','Monday','Tuesday','Wednesday','Thursday','Saturday'];
+                      const isWorking = current.includes(day);
+                      const toggleDay = () => {
+                         if (isWorking && current.length === 1) {
+                            showToast('At least one working day must remain active.', 'error');
+                            return;
+                         }
+                         const next = isWorking ? current.filter(d => d !== day) : [...current, day];
+                         handleChange('workingDays', next);
+                      };
+                      return (
+                         <button
+                            key={day}
+                            type="button"
+                            onClick={toggleDay}
+                            aria-pressed={isWorking}
+                            className={`px-4 py-2 rounded-xl text-xs font-bold border transition-all ${
+                               isWorking
+                                  ? 'bg-primary text-white border-primary shadow-sm'
+                                  : 'bg-white text-slate-500 border-slate-200 hover:border-slate-300 dark:bg-slate-900 dark:text-slate-400 dark:border-slate-700'
+                            }`}
+                         >
+                            {day.slice(0, 3)}{!isWorking ? ' · Off' : ''}
+                         </button>
+                      );
+                   })}
+                </div>
+             </div>
+
              <div className="grid grid-cols-1 gap-6">
                <div className="space-y-4 p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
                    <h4 className="font-semibold text-slate-900 text-sm flex items-center gap-2"><Moon size={16} className="text-indigo-500"/> Auto-Absent Automation</h4>
@@ -281,7 +324,7 @@ export const OrgSystem: React.FC<Props> = ({ config, onSave }) => {
                    <div className="space-y-1">
                       <label className="text-[9px] font-semibold text-slate-400 uppercase tracking-widest">Cutoff Time (End of Day)</label>
                       <input type="time" className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl font-bold text-sm outline-none" value={config.autoAbsentTime || '23:55'} onChange={e => handleChange('autoAbsentTime', e.target.value)} />
-                      <p className="text-[9px] text-slate-400 mt-1">If no punch found by this time, mark as ABSENT.</p>
+                      <p className="text-[9px] text-slate-400 mt-1">If no punch found by this time on a working day, mark as ABSENT.</p>
                    </div>
                </div>
              </div>
