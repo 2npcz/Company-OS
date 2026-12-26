@@ -206,7 +206,7 @@ export const DEFAULT_CONFIG: AppConfig = {
   timezone: "Asia/Dhaka",
   currency: "BDT",
   dateFormat: "DD/MM/YYYY",
-  workingDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Sunday"],
+  workingDays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Saturday"],
   officeStartTime: "09:00",
   officeEndTime: "18:00",
   lateGracePeriod: 5,

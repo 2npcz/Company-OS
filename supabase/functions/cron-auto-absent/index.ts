@@ -87,7 +87,7 @@ Deno.serve(async (req: Request) => {
 
     const targetTime = (cfg.autoAbsentTime as string) || '23:55';
     const timezone = (cfg.timezone as string) || 'UTC';
-    const workingDays = (cfg.workingDays as string[]) || ['Monday','Tuesday','Wednesday','Thursday','Sunday'];
+    const workingDays = (cfg.workingDays as string[]) || ['Sunday','Monday','Tuesday','Wednesday','Thursday','Saturday'];
 
     const orgLocalTime = toLocalTimeStr(now, timezone);
     if (orgLocalTime !== targetTime) continue;
