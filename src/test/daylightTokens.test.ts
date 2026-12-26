@@ -14,7 +14,7 @@ import path from 'path';
  * hex. Here the ratios are recomputed from the stylesheet on every run.
  */
 
-const css = fs.readFileSync(path.resolve(__dirname, '../index.css'), 'utf8');
+const css = fs.readFileSync(path.resolve(__dirname, '../index.css'), 'utf8').replace(/\r\n/g, '\n');
 
 /** Pull a custom property from a specific block of the stylesheet. */
 function token(name: string, scope: 'light' | 'dark'): string {
