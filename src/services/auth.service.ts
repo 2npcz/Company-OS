@@ -73,12 +73,22 @@ export const authService = {
     apiClient.notify();
   },
 
-  async finalizePasswordReset(_token: string, newPassword: string): Promise<boolean> {
+  async finalizePasswordReset(_token: string, newPassword: string): Promise<{ ok: boolean; error?: string }> {
     // Supabase handles token via magic link in URL — user lands back in app
     // already authenticated; we just update the password.
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) {
+      return {
+        ok: false,
+        error: 'Recovery session not found. Please open the latest reset link from your email and try again.',
+      };
+    }
     const { error } = await supabase.auth.updateUser({ password: newPassword });
-    if (error) { console.error('[Auth] Password reset failed:', error.message); return false; }
-    return true;
+    if (error) {
+      console.error('[Auth] Password reset failed:', error.message);
+      return { ok: false, error: error.message };
+    }
+    return { ok: true };
   },
 
   async requestVerificationEmail(email: string): Promise<boolean> {

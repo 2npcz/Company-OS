@@ -225,14 +225,20 @@ const AppContent: React.FC = () => {
     }
 
     // Check for password reset redirect: /?reset=1 (query) or #type=recovery (hash, Supabase default)
-    const queryReset = new URLSearchParams(window.location.search).get('reset') === '1';
+    const searchParams = new URLSearchParams(window.location.search);
+    const queryReset = searchParams.get('reset') === '1';
     const hashRecovery = window.location.hash.includes('type=recovery');
-    if (queryReset || hashRecovery) {
+    const hashAuthError = window.location.hash.includes('error_code=') || searchParams.has('error_code');
+    if (queryReset || hashRecovery || hashAuthError) {
       setShowPasswordReset(true);
       setShowLanding(false);
-      // Strip query but KEEP hash — supabase-js needs hash tokens to establish recovery session
+      // Strip ONLY `reset=1` — KEEP all other query params (e.g. PKCE `code`) AND the full hash
+      // so supabase-js can establish the recovery session from `#access_token=...&type=recovery`.
       if (queryReset) {
-        window.history.replaceState({}, document.title, window.location.pathname);
+        searchParams.delete('reset');
+        const nextSearch = searchParams.toString();
+        const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`;
+        window.history.replaceState({}, document.title, nextUrl);
       }
     }
   }, []);
